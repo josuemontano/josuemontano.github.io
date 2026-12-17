@@ -1,0 +1,137 @@
+---
+title: "Inpainting Without the Seam"
+description: "How a Photoshop plugin crops, masks and colour-matches a selection, so an image model changes only what you picked and leaves the rest of the photo as it was."
+pubDate: "Dec 16, 2026"
+tags: ["ai", "image-editing", "photoshop"]
+---
+
+import Figure from "../../components/Figure.astro";
+import CropWithContext from "../../components/inpainting/CropWithContext.astro";
+import InpaintPipeline from "../../components/inpainting/InpaintPipeline.astro";
+import ModelCanvas from "../../components/inpainting/ModelCanvas.astro";
+import SeamColourMatch from "../../components/inpainting/SeamColourMatch.astro";
+import TwoMasks from "../../components/inpainting/TwoMasks.astro";
+
+A Parisian street at golden hour. A distracting sign spoils the composition. You select it in Photoshop and press Remove.
+The sign disappears, but the sky is warmer, the cobblestones have changed texture, and the image has a different
+resolution. You asked the model to remove a sign. It quietly reimagined the entire photograph.
+
+Let's review the engineering challenge of precise generative editing: changing only what you ask for while preserving
+everything else.
+
+<Figure
+    caption="The top row runs once. Every variation reuses it, so each result is cropped, masked and corrected the same way."
+    description="Top row, once per edit: crop with context, build two masks, fit the model canvas, measure the seam ring. Bottom row, repeated for each variation: edit with the model, strip the letterbox, match the colour, place a masked layer."
+>
+    <InpaintPipeline />
+</Figure>
+
+## Give the model some room
+
+A model can't continue a wall it can't see. The plugin pads the selection by roughly a third of its longest side, with
+padding ranging from 32 to 512 pixels. Sparse selections, like a thin cable, get up to 50% more padding, while dense
+selections get less. The resulting crop is never smaller than 512 × 512 pixels.
+
+When a selection touches the edge of the canvas, there's no room to expand in that direction. Instead, the padding is
+redistributed to the opposite side, preserving as much visual context as possible.
+
+Finally, the crop expands to match the closest aspect ratio supported by the model. Nano Banana Pro supports ten aspect
+ratios, ranging from 9:16 to 21:9. Rather than introducing empty bars, the plugin expands the crop using real image
+pixels, giving the model more of the scene to work with.
+
+<Figure
+    caption="The padded crop expands to the nearest supported aspect ratio. When it meets a canvas edge, it expands in the opposite direction."
+    description="Two canvases with a ball near the horizon. On the left, the selection sits in open canvas, the padding surrounds it evenly and the crop widens to a 3:2 ratio on both sides. On the right, the selection touches the left edge, so all the padding and the extra width go to the right."
+>
+    <CropWithContext />
+</Figure>
+
+## Fit the model's canvas
+
+Generative models have their own rules for image dimensions. Gemini works with predefined aspect ratios, while FLUX.2
+rounds dimensions to multiples of 32. Send an arbitrary size, and the result may no longer align with the original
+document.
+
+The plugin prepares the crop at a size the model natively supports, choosing the closest aspect ratio and preserving at
+least the crop's original resolution, with a minimum of roughly one megapixel. These models are trained around that
+resolution, and smaller inputs can compromise detail. A 640 × 400 crop, for example, goes to Nano Banana Pro as
+1250 × 839, enlarged nearly 2× using Lanczos-3 resampling to preserve edge sharpness.
+
+If the canvas boundaries prevent the crop from reaching the target aspect ratio, empty bars fill the remaining space.
+The plugin records the crop's exact position within the padded image, removes the bars from the generated result, and
+resamples it back to its original dimensions.
+
+<Figure
+    caption="The plugin tracks the crop's position for pixel-perfect reinsertion."
+    description="A small crop is enlarged onto a larger model canvas with thin empty bars above and below. The model returns an image of the same size with the ball removed. The bars are cut off and the result is scaled back to the crop's size."
+>
+    <ModelCanvas />
+</Figure>
+
+## Two masks, two jobs
+
+The mask sent to the model covers the selection and extends up to 16 pixels beyond it, with a narrower margin for smaller selections.
+Neither Gemini nor FLUX.2 provides a dedicated mask field, so the mask is sent as a second image with a simple instruction: white means change, black means preserve.
+
+The mask has a deliberately hard edge. When given a feathered mask, these models tend to reproduce the soft gradient in
+the generated image, leaving a faint, box-shaped artifact.
+
+Instead, the blending happens in Photoshop. The layer mask is fully opaque inside the selection and gradually fades across
+the surrounding margin. This ensures that every pixel revealed by the layer belongs to an area the model was instructed to
+repaint in full.
+
+<Figure
+    caption="Across the band, the model repaints everything and the layer fades. The original shows through where the layer stops."
+    description="Three squares show the selection, the mask for the model as a solid disc slightly larger than the selection, and the layer mask as a disc that fades out over the same band. Below, a profile from the centre outwards: the model mask stays full until the band's outer edge, then drops to nothing. The layer mask starts falling at the selection edge and reaches nothing at the band's outer edge."
+>
+    <TwoMasks />
+</Figure>
+
+The Remove operation first expands the selection by roughly 2% of its diagonal, with a minimum of 10 pixels and a maximum of 64.
+A tight selection can leave traces of the object's soft edges behind. Expanding it means those pixels get repainted too, so no faint outline survives.
+
+## Undo the colour shift
+
+Hosted models redraw the entire image they receive, often introducing subtle shifts in colour and tone. Gemini is particularly prone to
+this. When the generated region is placed back into the original image, these differences can create a visible seam.
+
+The area just outside the repainted region provides a useful reference: its colours should remain unchanged. Before sending the image to
+the model, the plugin captures the original pixels within a 24-pixel-wide ring around that region.
+
+For each generated variation, we have to calculate a gain and offset for each RGB channel, matching the generated ring's mean and standard deviation to the original's. This is a form of Reinhard-style colour transfer.
+
+The gain is constrained to between 0.75 and 1.33 to prevent unintended changes in the reference ring from causing excessive colour
+correction across the entire result.
+
+<Figure
+    caption="The ring is the one place where the model's output and the original should agree."
+    description="On the left, a crop with a repainted disc and a ring just outside it. On the right, one colour channel: the model's values on the ring sit higher and spread wider than the original's. Dashed arrows map one range onto the other with a gain and an offset."
+>
+    <SeamColourMatch />
+</Figure>
+
+## Tell the model what to keep
+
+Every editing prompt ends with the wording Google, BFL and OpenAI recommend in their editing guides: change only what was requested and keep everything else exactly the same.
+
+The wording matters. Asking the model to blend lighting and colour implicitly gives it permission to change both. Gemini, in particular, tends to relight the scene when given such instructions.
+
+## Selecting into empty canvas
+
+Extend the canvas with Photoshop's Crop tool and select part of the newly added area. In the flattened image, that empty space appears white. Without a dedicated mask field, models interpret those white pixels as existing content and tend to preserve them as a border.
+
+The plugin instead fills empty pixels with a distinct key colour: green, or magenta if the image is predominantly green. The prompt identifies that colour as empty canvas to be filled. These pixels are excluded from colour matching, since there is no original content to match against.
+
+Understanding how each model interprets visual references is important. FLUX.2, for example, treats the input image as a visual reference, reconstructing the scene rather than extending it. For this reason, we chose to exclude FLUX.2 from canvas extension operations.
+
+## Look at the edge first
+
+Each of these problems reveals itself at the edge of the selection: a pale box from a feathered mask, a faint outline left after object removal, or an abrupt shift in colour.
+
+When a generative edit looks wrong, zoom in on the seam before rewriting the prompt or switching models. The cause is often not what the model generated, but how the result was placed back into the original.
+
+## Conclusion
+
+Precise generative editing depends as much on the engineering around the model as on the model itself. You should control what the model sees, where it can make changes, and how the generated pixels blend into the original image.
+
+The model is responsible for generating convincing content. But it is the surrounding code that is responsible for making it look like it was always there.
