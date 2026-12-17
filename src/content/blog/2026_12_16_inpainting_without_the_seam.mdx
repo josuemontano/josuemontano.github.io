@@ -7,9 +7,11 @@ tags: ["ai", "image-editing", "photoshop"]
 
 import Figure from "../../components/Figure.astro";
 import CropWithContext from "../../components/inpainting/CropWithContext.astro";
+import EmptyCanvasFill from "../../components/inpainting/EmptyCanvasFill.astro";
 import InpaintPipeline from "../../components/inpainting/InpaintPipeline.astro";
 import ModelCanvas from "../../components/inpainting/ModelCanvas.astro";
 import SeamColourMatch from "../../components/inpainting/SeamColourMatch.astro";
+import SeamFailures from "../../components/inpainting/SeamFailures.astro";
 import TwoMasks from "../../components/inpainting/TwoMasks.astro";
 
 A Parisian street at golden hour. A distracting sign spoils the composition. You select it in Photoshop and press Remove.
@@ -122,11 +124,25 @@ Extend the canvas with Photoshop's Crop tool and select part of the newly added 
 
 The plugin instead fills empty pixels with a distinct key colour: green, or magenta if the image is predominantly green. The prompt identifies that colour as empty canvas to be filled. These pixels are excluded from colour matching, since there is no original content to match against.
 
+<Figure
+    caption="The empty canvas is painted a key colour, and the prompt names that colour as the area to fill."
+    description="Three panels show a photo with empty canvas to its right and a dashed selection crossing the boundary. In the flattened render the empty canvas is white. Next it is painted green, or magenta if the image is mostly green. In the model output the picture continues into the new area."
+>
+    <EmptyCanvasFill />
+</Figure>
+
 Understanding how each model interprets visual references is important. FLUX.2, for example, treats the input image as a visual reference, reconstructing the scene rather than extending it. For this reason, we chose to exclude FLUX.2 from canvas extension operations.
 
 ## Look at the edge first
 
 Each of these problems reveals itself at the edge of the selection: a pale box from a feathered mask, a faint outline left after object removal, or an abrupt shift in colour.
+
+<Figure
+    caption="Each problem shows up at the selection edge, and each has its own fix."
+    description="Three panels show a dashed selection outline. A pale box surrounds it, from a feathered mask. A faint ring sits just outside it, from a tight selection. The area inside it is a different shade from its surroundings, from a shift in the model's colour."
+>
+    <SeamFailures />
+</Figure>
 
 When a generative edit looks wrong, zoom in on the seam before rewriting the prompt or switching models. The cause is often not what the model generated, but how the result was placed back into the original.
 
