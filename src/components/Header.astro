@@ -2,7 +2,6 @@
 import { Moon, Rss, Sun } from "@lucide/astro";
 import { AUTHOR } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
-import Search from "./Search.astro";
 
 const ICON_PROPS = { size: 16, strokeWidth: 1.5, "aria-hidden": "true" } as const;
 ---
@@ -23,8 +22,7 @@ const ICON_PROPS = { size: 16, strokeWidth: 1.5, "aria-hidden": "true" } as cons
             <!-- <HeaderLink href="/about">About</HeaderLink> -->
         </nav>
         <div class="flex items-center gap-1">
-            <Search />
-            <a href="/rss.xml" aria-label="RSS feed" class="icon-button max-sm:hidden">
+            <a href="/rss.xml" aria-label="RSS feed" class="icon-button">
                 <Rss {...ICON_PROPS} />
             </a>
             <button type="button" id="theme-toggle" aria-label="Toggle dark theme" class="icon-button cursor-pointer">

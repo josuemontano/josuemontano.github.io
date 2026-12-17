@@ -80,41 +80,6 @@
     }
 }
 
-/* Pagefind's search modal, dressed in the site's tokens. */
-.site-search {
-    --pf-text: var(--color-ink);
-    --pf-text-secondary: var(--color-ink-muted);
-    --pf-text-muted: var(--color-ink-muted);
-    --pf-background: var(--color-surface-100);
-    --pf-border: var(--color-line-strong);
-    --pf-border-focus: var(--color-accent);
-    --pf-skeleton: var(--color-surface-200);
-    --pf-skeleton-shine: var(--color-surface-050);
-    --pf-hover: var(--color-surface-200);
-    --pf-mark: var(--color-accent);
-    --pf-scroll-shadow: transparent;
-    --pf-outline-focus: var(--color-focus);
-    --pf-modal-backdrop: color-mix(in srgb, var(--color-brand-night) 70%, transparent);
-    --pf-font: var(--font-sans);
-    --pf-border-radius: 0;
-    --pf-shadow-sm: none;
-    --pf-shadow-md: none;
-    --pf-shadow-lg: none;
-    --pf-modal-max-width: 640px;
-
-    /* Pagefind resets its elements with `all: initial`, which drops the theme the tokens' light-dark() reads. */
-    & * {
-        color-scheme: inherit;
-    }
-
-    /* Pagefind styles its parts with ID-level specificity, so only !important hides the ⌘K hint on phones. */
-    @media (width < 40rem) {
-        & .pf-trigger-shortcut {
-            display: none !important;
-        }
-    }
-}
-
 /* Declared after the typography plugin's utilities, so these win where both style the same element. */
 @layer utilities {
     .prose {
