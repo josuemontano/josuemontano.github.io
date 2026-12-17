@@ -59,7 +59,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
 
         <section class={SECTION} aria-labelledby="experience">
             <h2 id="experience" class={SECTION_TITLE}>{number("Experience")} · Experience</h2>
-            <ol class="resume-timeline space-y-10 border-l border-line-strong">
+            <ol class="resume-timeline space-y-10 border-l border-accent-fill">
                 {
                     resume.experience.map((job) => (
                         <li class="resume-job relative pl-8">
@@ -273,7 +273,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
             margin-left: 1.2in;
         }
 
-        /* The square sits between the label column and the line, as in Pages. */
+        /* The line sits 7.25pt into the content column, where Pages draws it. */
         .resume-section > .resume-timeline {
             margin-left: calc(1.2in + 7.25pt);
         }
@@ -287,9 +287,11 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
             break-inside: avoid;
         }
 
+        /* Centred on the 0.75pt line (which ends 0.375pt left of the job's edge) and on
+           the date line. */
         .resume-mark {
-            top: 0;
-            left: -8pt;
+            top: 1pt;
+            left: calc(-0.375pt - 7.25pt / 2);
             width: 7.25pt;
             height: 7.25pt;
         }
