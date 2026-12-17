@@ -35,7 +35,7 @@
       "blurb": "Video production studio with 250+ people. I lead a team of five engineers building AI tools for its VFX pipelines and mentor five more engineers outside my team.",
       "bullets": [
         "Own architecture decisions, code review and weekly standups. Meet with the studio teams who use our tools and lead my team in turning their feedback into features, shipped through GitLab CI/CD.",
-        "Built IdeaLab, a generative-AI tool for Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt): image, video, audio and texture generation through a centralized AI Gateway (FLUX, Gemini, Veo, ElevenLabs) and local models (FLUX.2 [dev], SAM 3, LTX 2.5).",
+        "Built IdeaLab, a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt): image, video, audio and texture generation through a centralized AI Gateway (FLUX, Gemini, Veo, ElevenLabs) and local models (FLUX.2 [dev], SAM 3, LTX 2.5).",
         "Built a RAG system over character and prop reference kits (OpenAI embeddings, FAISS) that keeps characters consistent across shots; worked extensively with PostgreSQL and embeddings.",
         "Created an MCP server so AI agents can build scenes in Blender: lighting, textures, geometry nodes, liquid and cloth simulation, camera animation and render checks, with TRELLIS 2 turning reference images into 3D models.",
         "Built Transfigure, a Photoshop plugin (Vue 3, TypeScript) for AI generation, inpainting and outpainting."
@@ -49,9 +49,9 @@
       "blurb": "Analytics platform over each customer’s own data warehouse. Narrator transferred it, with its customers, to Oplevel.",
       "bullets": [
         "Owned the entire React/Next.js (TypeScript) frontend and led a large refactor of it, including the Tiptap/ProseMirror report editor with live data blocks.",
-        "Designed and built the full frontend of Mavis AI, an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots, and built parts of its backend.",
+        "Designed and built Mavis AI’s full frontend, API structure and response streaming. Mavis is an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots.",
         "Built backend APIs and the data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
-        "Redeployed the entire stack on AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with accurate tracing of their progress and errors, and maintained its Grafana and Loki observability stack. The code is now open source at github.com/josuemontano/narratorai."
+        "Redeployed the stack on AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with traceable progress and errors (Grafana, Loki)."
       ]
     },
     {
