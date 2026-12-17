@@ -1,157 +1,198 @@
 @import "tailwindcss";
+@import "./theme.css";
+@plugin "@tailwindcss/typography";
 
-@theme {
-    --font-sans: Albert Sans Variable, sans-serif;
-    --font-mono: JetBrains Mono Variable, monospace;
-    --font-script: Fira Sans, sans-serif;
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-:root {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-
-    /* fix for Chrome */
-    font-feature-settings:
-        "liga" 1,
-        "calt" 1;
-}
-
-h1 {
-    @apply text-5xl/14 font-semibold tracking-tight text-pretty text-gray-900;
-}
-
-h2 {
-    @apply text-3xl/8 font-semibold tracking-tight text-pretty text-gray-900;
-}
-
-h3 {
-    @apply text-xl/7 font-semibold text-gray-900 group-hover:text-gray-600;
-
-    a {
-        @apply relative no-underline;
-
-        /* highlight background animation */
-        &::after {
-            content: "";
-            @apply absolute left-0 bottom-0 w-full h-[0.4em] bg-cyan-200 opacity-50;
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s ease;
-            z-index: -1;
-        }
-
-        &:hover::after {
-            transform: scaleX(1);
-        }
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
     }
 }
 
-.prose {
-    font-size: 20px;
-    line-height: 32px;
+/* The width and side gutters every section shares. */
+@utility page-width {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12;
+}
 
-    h2 {
-        @apply mt-8 font-script;
+/* The small monospaced label set above headings, in credits and in the footer. */
+@utility eyebrow {
+    @apply font-mono uppercase tracking-[0.1em];
+}
 
-        position: relative;
-        display: inline-block;
-        padding-bottom: 0.1em;
-        background: url("data:image/svg+xml;utf8,\
-          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'>\
-            <path d='M0 20 Q20 10, 40 20 T80 20 T120 20 T160 20 T200 20' \
-                  stroke='%23ffd166' stroke-width='15' fill='none' stroke-linecap='round' stroke-linejoin='round'/>\
-          </svg>")
-            no-repeat;
-        background-size: 100% 0.6em;
-        background-position: 0 95%;
+@utility icon-button {
+    @apply inline-flex size-9 items-center justify-center rounded-button text-ink-muted transition-colors hover:bg-surface-200 hover:text-ink;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        -webkit-text-size-adjust: 100%;
     }
 
-    h3 {
-        @apply text-2xl/7 mt-8 font-script;
+    :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
     }
 
-    pre.astro-code {
-        @apply p-6 rounded-md font-mono text-lg;
+    ::selection {
+        background: var(--color-accent-fill);
+        color: var(--color-on-accent);
     }
 
-    ul {
-        margin-left: 2rem;
-
-        li {
-            list-style: disc;
-        }
-    }
-
-    a[href] {
-        @apply text-blue-500 underline;
-    }
-
-    table {
-        @apply relative min-w-full divide-y divide-gray-300;
-
-        thead {
-            th {
-                @apply px-3 py-3.5 text-left text-lg font-semibold text-gray-900;
-            }
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
         }
 
-        tbody {
-            @apply divide-y divide-gray-200;
-
-            td {
-                @apply px-3 py-4 text-lg whitespace-nowrap text-gray-500;
-            }
+        *,
+        ::before,
+        ::after {
+            transition-duration: 0s !important;
+            animation-duration: 0.001s !important;
+            animation-iteration-count: 1 !important;
         }
-    }
-
-    blockquote {
-        @apply text-xl font-script text-gray-700 p-4 text-center;
-
-        &:before {
-            content: "";
-            width: 200px;
-            height: 20px;
-            @apply border-t-2 border-t-cyan-500 block mx-auto;
-        }
-
-        &:after {
-            content: "";
-            width: 200px;
-            height: 20px;
-            @apply border-b-2 border-b-cyan-500 block mx-auto;
-        }
-    }
-
-    hr {
-        @apply border-gray-200;
     }
 }
 
-.callout code {
-    font-weight: bold;
+.film-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
 }
 
-footer {
-    .social-link {
-        @apply relative text-gray-200 no-underline transition-colors duration-300;
-    }
+.squares-bg {
+    position: relative;
+    isolation: isolate;
 
-    .social-link::after {
-        @apply absolute left-0 bottom-0 w-full h-[2px] bg-cyan-400;
-
+    &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
         content: "";
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform 0.3s ease;
+        background-image:
+            linear-gradient(var(--color-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+        opacity: 0.55;
     }
+}
 
-    .social-link:hover {
-        @apply text-cyan-300;
-    }
+/* Declared after the typography plugin's utilities, so these win where both style the same element. */
+@layer utilities {
+    .prose {
+        --tw-prose-body: var(--color-ink);
+        --tw-prose-headings: var(--color-ink);
+        --tw-prose-lead: var(--color-ink-muted);
+        --tw-prose-links: var(--color-ink);
+        --tw-prose-bold: var(--color-ink);
+        --tw-prose-counters: var(--color-ink-muted);
+        --tw-prose-bullets: var(--color-accent);
+        --tw-prose-hr: var(--color-line);
+        --tw-prose-quotes: var(--color-ink);
+        --tw-prose-quote-borders: var(--color-accent);
+        --tw-prose-captions: var(--color-ink-muted);
+        --tw-prose-kbd: var(--color-ink);
+        --tw-prose-code: var(--color-ink);
+        --tw-prose-th-borders: var(--color-line-strong);
+        --tw-prose-td-borders: var(--color-line);
 
-    .social-link:hover::after {
-        transform: scaleX(1);
-        transform-origin: left;
+        max-width: 42rem;
+        font-size: 1.0625rem;
+        line-height: 1.75;
+        counter-reset: section;
+
+        @media (width >= 40rem) {
+            font-size: 1.125rem;
+        }
+
+        & > p:first-child {
+            font-size: 1.25em;
+            line-height: 1.6;
+        }
+
+        :where(h2, h3) {
+            font-family: var(--font-display);
+            font-weight: 500;
+            text-wrap: balance;
+        }
+
+        /* Sections are numbered like the chapters of a film's script. */
+        :where(h2) {
+            counter-increment: section;
+            margin-top: 2.5em;
+            font-size: clamp(1.875rem, 4vw, 2.75rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+
+            &::before {
+                content: counter(section, decimal-leading-zero);
+                display: block;
+                margin-bottom: 0.75rem;
+                font-family: var(--font-mono);
+                font-size: var(--text-ui-label);
+                line-height: var(--text-ui-label--line-height);
+                letter-spacing: 0.1em;
+                color: var(--color-accent);
+            }
+        }
+
+        :where(h3) {
+            font-size: 1.5rem;
+        }
+
+        :where(a) {
+            text-decoration-color: var(--color-accent);
+            text-underline-offset: 4px;
+            transition: color 150ms;
+
+            &:hover {
+                color: var(--color-accent);
+            }
+        }
+
+        :where(code):not(:where(pre code)) {
+            padding: 0.15em 0.35em;
+            background: var(--color-surface-100);
+            font-size: 0.875em;
+            font-weight: 500;
+
+            &::before,
+            &::after {
+                content: none;
+            }
+        }
+
+        :where(blockquote) {
+            border-inline-start-width: 2px;
+            font-family: var(--font-display);
+            font-size: 1.25em;
+            font-style: normal;
+            quotes: none;
+        }
+
+        :where(img) {
+            border: 1px solid var(--color-line);
+        }
+
+        :where(table) {
+            font-size: 0.875em;
+        }
+
+        :where(thead th) {
+            font-family: var(--font-mono);
+            font-size: var(--text-ui-label);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        :where(.expressive-code) {
+            margin-block: 2em;
+        }
     }
 }
 

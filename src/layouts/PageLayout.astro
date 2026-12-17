@@ -1,22 +1,40 @@
 ---
+import type { ImageMetadata } from "astro";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 
-const { title, description } = Astro.props;
+interface Props {
+    title?: string;
+    description?: string;
+    image?: ImageMetadata;
+}
+
+const { title = SITE_TITLE, description = SITE_DESCRIPTION, image } = Astro.props;
 ---
 
 <html lang="en">
     <head>
-        <BaseHead title={title ?? SITE_TITLE} description={description ?? SITE_DESCRIPTION} />
+        <BaseHead title={title} description={description} image={image} />
     </head>
 
-    <body>
-        <Header />
-        <div class="mx-auto max-w-5xl py-24 sm:py-32 px-4 sm:px-8 lg:px-0">
-            <slot />
+    <body class="overflow-x-clip bg-surface-000 font-sans text-ink antialiased">
+        <a
+            href="#main"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface-000 focus:px-4 focus:py-2"
+        >
+            Skip to content
+        </a>
+        <div
+            aria-hidden="true"
+            class="film-grain pointer-events-none fixed inset-0 z-50 opacity-[0.07] mix-blend-multiply dark:mix-blend-normal"
+        >
         </div>
+        <Header />
+        <main id="main" class="pt-16">
+            <slot />
+        </main>
         <Footer />
     </body>
 </html>

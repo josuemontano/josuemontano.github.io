@@ -1,0 +1,78 @@
+/*
+ * Design tokens from the Timshel design system.
+ * Night is the dark ground and Paper the light one; the theme follows the OS through `color-scheme`,
+ * and `data-theme="dark" | "light"` on <html> overrides it.
+ * Components use semantic names (surface-*, ink, accent, line...), never the brand-* palette.
+ * Timshel is square and flat: no radii, no shadows.
+ */
+
+@theme static {
+  --color-*: initial;
+
+  --color-brand-night: #101116;
+  --color-brand-coal: #14151b;
+  --color-brand-graphite: #1b1d24;
+  --color-brand-iron: #242731;
+  --color-brand-paper: #f4f0e8;
+  --color-brand-chalk: #faf9f7;
+  --color-brand-mist: #f1f0ec;
+  --color-brand-amber: #e9a23b;
+  --color-brand-umber: #8a500c;
+
+  --color-accent-fill: var(--color-brand-amber);
+  --color-on-accent: var(--color-brand-night);
+
+  --text-ui-label: 11px;
+  --text-ui-label--line-height: 16px;
+  --text-ui-label--font-weight: 500;
+
+  --radius-*: initial;
+  --radius-full: 9999px;
+  --radius-button: 6px;
+
+  --shadow-*: initial;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@theme inline reference {
+  --color-surface-000: var(--color-surface-000);
+  --color-surface-050: var(--color-surface-050);
+  --color-surface-100: var(--color-surface-100);
+  --color-surface-200: var(--color-surface-200);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-subtle: var(--color-accent-subtle);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-focus: var(--color-focus);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --color-surface-000: light-dark(var(--color-brand-chalk), var(--color-brand-night));
+  --color-surface-050: light-dark(#f4f3ef, var(--color-brand-coal));
+  --color-surface-100: light-dark(var(--color-brand-mist), var(--color-brand-graphite));
+  --color-surface-200: light-dark(#e6e4de, var(--color-brand-iron));
+  --color-ink: light-dark(var(--color-brand-night), var(--color-brand-paper));
+  --color-ink-muted: light-dark(#57585e, #aba8a0);
+  --color-accent: light-dark(var(--color-brand-umber), var(--color-brand-amber));
+  --color-accent-subtle: light-dark(rgb(233 162 59 / 0.18), rgb(233 162 59 / 0.12));
+  --color-line: light-dark(#dedcd5, #2a2d37);
+  --color-line-strong: light-dark(#c8c6be, #4a4d5a);
+  --color-focus: var(--color-accent);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}

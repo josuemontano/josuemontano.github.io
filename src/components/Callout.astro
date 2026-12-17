@@ -1,14 +1,14 @@
 ---
-type Props = {
-    description: string;
-};
+interface Props {
+    description?: string;
+}
 
 const { description } = Astro.props;
 ---
 
-<div class="text-lime-900 callout">
-    <div class={description ? "rounded-t-md bg-lime-200/30 p-4" : "bg-lime-200/30 p-4 rounded-md"}>
+<aside class="not-prose my-8 border-l-2 border-accent bg-accent-subtle">
+    <div class="px-5 py-4 font-medium [&_code]:font-mono [&_code]:font-semibold [&_code]:text-accent">
         <slot />
     </div>
-    {description ? <div class="bg-lime-100 text-xs p-2 text-lime-900 rounded-b-md">{description}</div> : null}
-</div>
+    {description && <p class="eyebrow border-t border-line px-5 py-2 text-ui-label text-ink-muted">{description}</p>}
+</aside>

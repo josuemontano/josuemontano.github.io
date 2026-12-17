@@ -1,10 +1,46 @@
 ---
+import { Moon, Rss, Sun } from "@lucide/astro";
+import { AUTHOR } from "../consts";
 import HeaderLink from "./HeaderLink.astro";
+
+const ICON_PROPS = { size: 16, strokeWidth: 1.5, "aria-hidden": "true" } as const;
 ---
 
-<header class="py-8 px-4 sm:px-8 bg-black">
-    <nav class="max-w-5xl mx-auto flex gap-8 items-center">
-        <HeaderLink href="/blog">Home</HeaderLink>
-        <!-- <HeaderLink href="/about">About</HeaderLink> -->
-    </nav>
+<header class="fixed inset-x-0 top-0 z-40 border-b border-line bg-surface-000/80 backdrop-blur-md">
+    <div class="page-width flex h-16 items-center gap-6">
+        <a href="/blog" class="inline-flex items-center gap-2.5 font-display text-lg font-medium tracking-tight">
+            <span aria-hidden="true" class="size-2.5 bg-accent-fill"></span>
+            {AUTHOR}
+        </a>
+        <nav aria-label="Primary" class="ml-auto flex items-center gap-6">
+            <HeaderLink href="/blog">Blog</HeaderLink>
+            <!-- <HeaderLink href="/about">About</HeaderLink> -->
+        </nav>
+        <div class="flex items-center gap-1">
+            <a href="/rss.xml" aria-label="RSS feed" class="icon-button">
+                <Rss {...ICON_PROPS} />
+            </a>
+            <button type="button" id="theme-toggle" aria-label="Toggle dark theme" class="icon-button cursor-pointer">
+                <Sun {...ICON_PROPS} class="hidden dark:block" />
+                <Moon {...ICON_PROPS} class="dark:hidden" />
+            </button>
+        </div>
+    </div>
 </header>
+
+<script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+
+    function showTheme() {
+        toggle?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    }
+
+    showTheme();
+    toggle?.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        localStorage.setItem("theme", theme);
+        showTheme();
+    });
+</script>

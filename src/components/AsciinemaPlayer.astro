@@ -10,52 +10,21 @@ interface Props {
     description?: string;
 }
 
-const {
-    src,
-    cols = 140,
-    rows = 35,
-    autoPlay = true,
-    preload = true,
-    loop = true,
-    speed = 1,
-    description,
-} = Astro.props;
+const { src, cols = 140, rows = 35, autoPlay = true, preload = true, loop = true, speed = 1, description } = Astro.props;
+const options = JSON.stringify({ cols, rows, autoPlay, preload, loop, speed });
 ---
 
-<div
-    id="asciinema-player"
-    data-src={src}
-    data-cols={cols}
-    data-rows={rows}
-    data-autoplay={autoPlay}
-    data-preload={preload}
-    data-loop={loop}
-    data-speed={speed}
->
-</div>
-{description ? <p class="text-sm text-gray-600 text-center">{description}</p> : null}
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/asciinema-player@3.10.0/dist/bundle/asciinema-player.css" />
-<script src="https://cdn.jsdelivr.net/npm/asciinema-player@3.10.0/dist/bundle/asciinema-player.min.js" client:load
-></script>
+<figure class="not-prose my-10">
+    <div data-asciinema-src={src} data-asciinema-options={options} class="border border-line"></div>
+    {description && <figcaption class="mt-3 text-center text-sm text-ink-muted">{description}</figcaption>}
+</figure>
 
 <script>
-    const container = document.getElementById("asciinema-player");
-    if (container) {
-        const props = {
-            src: container.dataset.src,
-            cols: Number(container.dataset.cols),
-            rows: Number(container.dataset.rows),
-            autoPlay: container.dataset.autoplay === "true",
-            preload: container.dataset.preload === "true",
-            loop: container.dataset.loop === "true",
-            speed: Number(container.dataset.speed),
-        };
+    import { create } from "asciinema-player";
+    import "asciinema-player/dist/bundle/asciinema-player.css";
 
-        AsciinemaPlayer.create(props.src, container, {
-            theme: "dracula",
-            controls: false,
-            ...props,
-        });
+    for (const container of document.querySelectorAll<HTMLElement>("[data-asciinema-src]")) {
+        const { asciinemaSrc = "", asciinemaOptions = "{}" } = container.dataset;
+        create(asciinemaSrc, container, { theme: "dracula", controls: false, ...JSON.parse(asciinemaOptions) });
     }
 </script>

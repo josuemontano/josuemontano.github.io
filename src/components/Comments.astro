@@ -1,25 +1,35 @@
----
-interface Props {
-    theme?: "dark" | "light" | "preferred_color_scheme";
-}
+<section aria-label="Comments" class="giscus"></section>
 
-const { theme = "preferred_color_scheme" } = Astro.props;
----
+<script>
+    const GISCUS_ORIGIN = "https://giscus.app";
+    const root = document.documentElement;
 
-<section class="mt-12 border-t border-t-gray-300 pt-8">
-    <script
-        src="https://giscus.app/client.js"
-        data-repo="josuemontano/josuemontano.github.io"
-        data-repo-id="MDEwOlJlcG9zaXRvcnk2NDI0OTYyMg=="
-        data-category="General"
-        data-category-id="DIC_kwDOA9RfFs4Cuqng"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme={theme}
-        data-lang="en"
-        crossorigin="anonymous"
-        async></script>
-</section>
+    const giscusTheme = () => (root.dataset.theme === "dark" ? "transparent_dark" : "noborder_light");
+
+    const attributes = {
+        "data-repo": "josuemontano/josuemontano.github.io",
+        "data-repo-id": "MDEwOlJlcG9zaXRvcnk2NDI0OTYyMg==",
+        "data-category": "General",
+        "data-category-id": "DIC_kwDOA9RfFs4Cuqng",
+        "data-mapping": "pathname",
+        "data-strict": "0",
+        "data-reactions-enabled": "1",
+        "data-emit-metadata": "0",
+        "data-input-position": "top",
+        "data-theme": giscusTheme(),
+        "data-lang": "en",
+        "data-loading": "lazy",
+    };
+
+    const script = document.createElement("script");
+    script.src = `${GISCUS_ORIGIN}/client.js`;
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    for (const [name, value] of Object.entries(attributes)) script.setAttribute(name, value);
+    document.body.append(script);
+
+    new MutationObserver(() => {
+        const frame = document.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+        frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, GISCUS_ORIGIN);
+    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+</script>

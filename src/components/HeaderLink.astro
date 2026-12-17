@@ -4,11 +4,19 @@ import type { HTMLAttributes } from "astro/types";
 type Props = HTMLAttributes<"a">;
 
 const { href, class: className, ...props } = Astro.props;
-const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
-const subpath = pathname.match(/[^\/]+/g);
-const isActive = href === pathname || href === "/" + (subpath?.[0] || "");
+const section = "/" + (Astro.url.pathname.split("/")[1] ?? "");
+const isActive = href === section;
 ---
 
-<a href={href} class:list={[className, { "data-active": isActive }, "text-white font-light"]} {...props}>
+<a
+    href={href}
+    aria-current={isActive ? "page" : undefined}
+    class:list={[
+        "inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-ink",
+        isActive ? "text-ink" : "text-ink-muted",
+        className,
+    ]}
+    {...props}
+>
     <slot />
 </a>
