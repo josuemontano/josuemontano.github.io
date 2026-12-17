@@ -1,0 +1,197 @@
+---
+title: "The Invisible Science of Video Compression"
+description: "Why dusk skies band, moving textures smear, and what to check before you blame the grade."
+pubDate: "Dec 3, 2026"
+tags: ["video", "codecs", "filmmaking"]
+---
+
+import Figure from "../../components/Figure.astro";
+import BlockPartitions from "../../components/compression/BlockPartitions.astro";
+import DataRateScale from "../../components/compression/DataRateScale.astro";
+import FilmGrainSynthesis from "../../components/compression/FilmGrainSynthesis.astro";
+import GroupOfPictures from "../../components/compression/GroupOfPictures.astro";
+import HybridCodingLoop from "../../components/compression/HybridCodingLoop.astro";
+import MotionPrediction from "../../components/compression/MotionPrediction.astro";
+import TransformAndQuantization from "../../components/compression/TransformAndQuantization.astro";
+
+A dusk sky looks smooth in the edit. On the stream, it breaks into stripes.
+
+## Watch the sky
+
+<Figure caption="Left: the reference frame. Right: the same frame after a deliberately harsh H.264 encode.">
+    {/* Served as is: re-encoding strips the dithering that keeps the reference sky smooth. */}
+    <img
+        src="/images/2026_12_03_invisible_science_of_video_compression_dusk_sky.webp"
+        width="1448"
+        height="450"
+        alt="The same lake at dusk, side by side. The sky fades from blue to pink on the left. On the right, the fade breaks into wide, flat bands."
+    />
+</Figure>
+
+A smooth sky changes a little from one shade to the next. When the encode drops those small differences, neighbouring
+shades merge into one, and you see the jumps between them as bands.
+
+## What a frame costs
+
+One 1080p frame takes 6.2 MB as 8-bit RGB. At 24 frames per second, an hour takes about 537 GB before audio. An 8 Mbit/s
+stream moves less than 1% as much data.
+
+<Figure
+    caption="Example rates for 1080p at 24 frames per second. ProRes uses Apple’s target rate. The two delivery rates aren’t a matched-quality test."
+    description="Four bars compare 1,194 Mbit/s for uncompressed RGB, about 176 for ProRes 422 HQ, about 8 for H.264 and about 3 for AV1. The two delivery bars are barely visible beside the uncompressed one."
+>
+    <DataRateScale />
+</Figure>
+
+## What you can afford to lose
+
+Lossless compression works like a ZIP file. It packs patterns without changing a pixel. Noise gives it fewer patterns to
+use. Lossy compression can make a smaller file because it’s allowed to change the picture.
+
+Most delivery video keeps more brightness detail than colour detail. In 4:2:0, the colour planes are half the width and
+height of the brightness plane. That halves the total samples compared with 4:4:4. You might not notice until you try to
+pull a clean green-screen key. That’s a reason to keep more colour detail in the footage you edit than in the file you
+deliver.
+
+## Reuse what didn’t change
+
+A patch of sky tends to look like its neighbours. Intra prediction guesses from nearby pixels the encoder has already
+rebuilt, then stores the difference.
+
+In a locked-off interview, the room barely moves. Inter prediction reuses parts of other frames. In this example, an
+I-frame stands alone, P-frames use earlier pictures, and B-frames can use pictures on either side.
+
+<Figure
+    caption="In this group of pictures (GOP), the player must decode both references before it can show the B-frame."
+    description="Seven frames in display order: I, B, B, P, B, B, P. Arrows connect each P-frame to its earlier reference and one B-frame to the two P-frames around it. Bars show the I-frame using the most data and B-frames the least in this example."
+>
+    <GroupOfPictures />
+</Figure>
+
+That’s why long-GOP footage can be slow to scrub. Your editor may have to decode a chain of pictures to show the one you
+want. ProRes and DNxHR compress each frame on its own. You trade bigger files for easier seeking.
+
+## What the encoder keeps
+
+H.264, H.265 and AV1 all start by predicting a block of pixels. Subtract that prediction and you get the residual: what
+the guess missed.
+
+<Figure
+    caption="The lower loop keeps the encoder and decoder working from the same pictures."
+    description="The source minus the prediction goes through transform, quantization and entropy coding. In the lower loop, the quantized values are rescaled and inverse transformed, then added to the prediction. The reconstructed frames feed the next prediction."
+>
+    <HybridCodingLoop />
+</Figure>
+
+If the encoder used the original frames as references, the decoder would apply corrections to different pixels. Those
+errors could carry into later frames.
+
+### Find the match
+
+A motion vector points to a matching patch in a reference frame. The residual records what moving that patch can’t
+explain, like a face turning into the light. AV1 can also describe some zooms and rotations, not just shifts.
+
+<Figure
+    caption="A good match leaves less to store."
+    description="A ball moves down and to the right between two frames. A motion vector points back to the matching patch. Subtracting the match leaves a residual close to zero."
+>
+    <MotionPrediction />
+</Figure>
+
+Rain and confetti don’t match as neatly. A motion vector costs bits too. If the match is poor, it can cost less to
+predict the block from nearby pixels in the same frame.
+
+### Transform
+
+A transform rewrites the residual as a mix of patterns, from broad changes in brightness to fine stripes. Each pattern
+gets a weight, called a coefficient.
+
+### Quantization
+
+Quantization rounds those weights. Small ones can round to zero, and the decoder can’t bring them back. Coarser rounding
+saves bits. It can also flatten texture or turn a smooth fade into bands.
+
+<Figure
+    caption="In this 8 × 8 example, most coefficients drop out and the edge is still recognisable."
+    description="Four 8 × 8 grids show a smooth gradient crossed by a sharp diagonal edge, its transform, the few coefficients left after quantization and the reconstructed block, where the edge is softer."
+>
+    <TransformAndQuantization />
+</Figure>
+
+Filters can tame block edges and halos before the decoded picture becomes a reference. AV1’s CDEF filter reduces halos
+while trying to preserve edges.
+
+### Entropy coding
+
+The last step packs the numbers and motion vectors without throwing anything else away. Common symbols cost fewer bits on
+average.
+
+## Choose a codec for the job
+
+Newer codecs can fit their blocks to the shot. H.264 starts with 16 × 16 macroblocks. H.265 and AV1 can start larger,
+then split where an edge or texture needs a closer fit.
+
+<Figure
+    caption="Use large blocks for open sky and smaller ones where the picture changes."
+    description="Three partitions of the same landscape. H.264 starts with a regular grid and splits blocks near the horizon. H.265 uses two large blocks across the top and splits the lower half into squares. AV1 also keeps two large blocks across the top, then uses long strips and a T-shaped split below."
+>
+    <BlockPartitions />
+</Figure>
+
+Use H.264 when broad playback support matters most. H.265, or HEVC, can look similar at a lower bitrate, but check your
+target browsers and devices.
+
+AV1 can cut bitrate further, but it can take longer to encode and not every device can decode it in hardware. It was
+designed to be royalty-free, though some patent holders make separate claims.
+
+To compare codecs, encode the same shots from the same master. Keep resolution, frame rate and bitrate fixed, then
+compare the pictures. If you want to compare file sizes instead, match the picture quality first.
+
+|                 | H.264 / AVC    | H.265 / HEVC     | AV1                           |
+| --------------- | -------------- | ---------------- | ----------------------------- |
+| Published       | 2003           | 2013             | 2018                          |
+| Transform sizes | 4 × 4 to 8 × 8 | 4 × 4 to 32 × 32 | 4 × 4 to 64 × 64              |
+| Entropy coding  | CAVLC or CABAC | CABAC            | Multi-symbol arithmetic       |
+| In-loop filters | Deblocking     | Deblocking, SAO  | Deblocking, CDEF, restoration |
+
+## Why grain costs bits
+
+Grain changes every frame. Motion prediction has little to reuse. At a low bitrate, the encoder can scrub away the grain
+and take skin texture with it.
+
+AV1 can separate the two. The encoder can clean the frame and send settings for the grain: how it clumps and how strong
+it looks at different brightness levels. The decoder uses a seed to make new grain. It doesn’t recover the original
+specks.
+
+<Figure
+    caption="With AV1 film grain synthesis, the grain travels as settings rather than as pixel-by-pixel detail."
+    description="The encoder turns a grainy frame into a clean coded picture and a description of the grain. The decoder uses the description to add a new grain pattern."
+>
+    <FilmGrainSynthesis />
+</Figure>
+
+Our 8.6-second napkin-sketch loop would take about 595 MB as raw 8-bit RGB. The H.264 file came to 2.7 MB. We re-encoded
+that file to AV1 with grain synthesis. It came to 0.93 MB and looked comparable to us.
+
+## Test the shots most likely to break
+
+Watch your delivery encode. Look for bands in dusk skies, smears in rain, and waxy skin. A 10-bit encode can help prevent
+new bands, even from an 8-bit master. It won’t erase bands baked into the source.
+
+Streaming services prepare versions at several sizes and bitrates. Encoders line up keyframes across versions so the
+player can switch as the connection changes.
+
+Keep a high-quality master and make delivery files from that. More bits won’t bring back detail a previous encode threw
+away.
+
+## Before you change the grade
+
+Compare the stream with the master. If only the stream has bands, try a better encode. Judge the picture your audience
+gets.
+
+## References
+
+- [AV1 Bitstream & Decoding Process Specification](https://aomediacodec.github.io/av1-spec/), Alliance for Open Media
+- [Apple ProRes White Paper](https://www.apple.com/final-cut-pro/docs/Apple_ProRes.pdf), Apple
+
+_This post first appeared on the [Timshel Studio journal](https://timshelhq.com/journal/invisible-science-of-video-compression)._

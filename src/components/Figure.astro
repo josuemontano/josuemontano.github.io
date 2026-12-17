@@ -1,0 +1,26 @@
+---
+interface Props {
+    caption: string;
+    /** Describes a diagram to screen readers; leave it out when the slot is an image with its own alt text. */
+    description?: string;
+}
+
+const { caption, description } = Astro.props;
+---
+
+<figure class="not-prose my-10">
+    {
+        description ? (
+            <div class="overflow-x-auto border border-line bg-surface-050">
+                <div role="img" aria-label={description} class="min-w-[34rem] p-6 sm:p-10">
+                    <slot />
+                </div>
+            </div>
+        ) : (
+            <div class="border border-line [&_img]:h-auto [&_img]:w-full">
+                <slot />
+            </div>
+        )
+    }
+    <figcaption class="mt-4 text-sm leading-relaxed text-ink-muted">{caption}</figcaption>
+</figure>
