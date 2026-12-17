@@ -1,0 +1,27 @@
+---
+import { tagPath } from "../routes";
+import { formatPostCount } from "../utils/format";
+
+interface Props {
+    /** Tags with their post counts, in display order. */
+    tags: readonly [tag: string, count: number][];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul aria-label="Tags" class="border-t border-line-strong">
+    {
+        tags.map(([tag, count]) => (
+            <li class="border-b border-line-strong">
+                <a href={tagPath(tag)} class="group flex items-baseline justify-between gap-6 py-6 sm:py-8">
+                    <span class="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium tracking-[-0.02em] transition-colors group-hover:text-accent">
+                        <span class="text-accent">#</span>
+                        {tag}
+                    </span>
+                    <span class="eyebrow text-ink-muted">{formatPostCount(count)}</span>
+                </a>
+            </li>
+        ))
+    }
+</ul>

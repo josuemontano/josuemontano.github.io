@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { postPath } from "../routes";
+import { formatDate } from "../utils/format";
+import { type Post, readingMinutes } from "../utils/post";
+
+interface Props {
+    post: Post;
+    /** The post's issue label, such as "No. 02". */
+    issue: string;
+}
+
+const { post, issue } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+---
+
+<li class="border-b border-line-strong">
+    <a href={postPath(post.id)} class="group grid gap-x-12 gap-y-5 py-10 sm:py-14 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
+        <div class="eyebrow space-y-1 text-ink-muted">
+            <p class="text-accent">{issue}</p>
+            <p><time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></p>
+        </div>
+        <div class="max-w-3xl space-y-4">
+            {tags.length > 0 && <p class="eyebrow text-accent">{tags.join(" · ")}</p>}
+            <h2
+                class="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.03em] text-balance transition-colors group-hover:text-accent"
+            >
+                {title}
+            </h2>
+            <p class="text-lg leading-relaxed text-ink-muted">{description}</p>
+            <p class="eyebrow text-ink-muted">{readingMinutes(post)} min read</p>
+        </div>
+        <ArrowUpRight
+            size={28}
+            aria-hidden="true"
+            class="hidden text-ink-muted transition-[color,translate] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent lg:block"
+        />
+    </a>
+</li>

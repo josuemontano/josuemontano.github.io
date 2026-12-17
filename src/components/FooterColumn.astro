@@ -1,0 +1,14 @@
+---
+interface Props {
+    title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<nav aria-label={title}>
+    <p class="eyebrow mb-3 text-accent">{title}</p>
+    <ul class="space-y-1 text-sm text-ink-muted [&_a]:inline-flex [&_a]:min-h-8 [&_a]:items-center [&_a]:gap-1 [&_a:hover]:text-ink">
+        <slot />
+    </ul>
+</nav>

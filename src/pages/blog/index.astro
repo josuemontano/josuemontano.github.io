@@ -1,32 +1,18 @@
 ---
 import PageHeader from "../../components/PageHeader.astro";
 import PostList from "../../components/PostList.astro";
+import TopicList from "../../components/TopicList.astro";
 import { AUTHOR } from "../../consts";
 import PageLayout from "../../layouts/PageLayout.astro";
-import { countTags, getPosts, tagPath } from "../../utils/post";
+import { getPosts, rankTags } from "../../utils/post";
 
 const posts = await getPosts();
-const tags = countTags(posts);
 ---
 
 <PageLayout>
     <PageHeader eyebrow={`${AUTHOR}'s Blog`}>
         Notes on software and <span class="text-accent">everything in between.</span>
-        <ul
-            slot="after"
-            aria-label="Topics"
-            class="eyebrow mt-12 flex flex-wrap gap-x-8 gap-y-2 text-ui-label text-ink-muted"
-        >
-            {
-                tags.map(([tag, count]) => (
-                    <li>
-                        <a href={tagPath(tag)} class="transition-colors hover:text-accent">
-                            {tag} <sup class="text-accent">{count}</sup>
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
+        <TopicList slot="after" tags={rankTags(posts)} />
     </PageHeader>
     <div class="page-width pb-24 sm:pb-40">
         <PostList posts={posts} />

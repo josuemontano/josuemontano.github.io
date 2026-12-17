@@ -17,7 +17,12 @@
 
 /* The small monospaced label set above headings, in credits and in the footer. */
 @utility eyebrow {
-    @apply font-mono uppercase tracking-[0.1em];
+    @apply font-mono text-ui-label uppercase tracking-[0.1em];
+}
+
+/* The same label at reading size, for the line above a page's title. */
+@utility eyebrow-lg {
+    @apply font-mono text-sm uppercase tracking-[0.1em];
 }
 
 @utility icon-button {
@@ -128,14 +133,8 @@
             letter-spacing: -0.02em;
 
             &::before {
+                @apply eyebrow mb-3 block text-accent;
                 content: counter(section, decimal-leading-zero);
-                display: block;
-                margin-bottom: 0.75rem;
-                font-family: var(--font-mono);
-                font-size: var(--text-ui-label);
-                line-height: var(--text-ui-label--line-height);
-                letter-spacing: 0.1em;
-                color: var(--color-accent);
             }
         }
 
@@ -182,12 +181,8 @@
         }
 
         :where(thead th) {
-            font-family: var(--font-mono);
-            font-size: var(--text-ui-label);
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--color-accent);
+            @apply eyebrow text-accent;
+            line-height: inherit;
         }
 
         :where(.expressive-code) {

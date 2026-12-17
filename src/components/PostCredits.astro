@@ -1,0 +1,28 @@
+---
+import { AUTHOR } from "../consts";
+import { formatDate } from "../utils/format";
+import { type Post, readingMinutes } from "../utils/post";
+import Credit from "./Credit.astro";
+
+interface Props {
+    post: Post;
+}
+
+const { post } = Astro.props;
+const { pubDate, updatedDate } = post.data;
+---
+
+<dl class="grid gap-6 border-y border-line py-6 sm:grid-cols-3">
+    <Credit label="Written by">{AUTHOR}</Credit>
+    <Credit label="Published">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {
+            updatedDate && (
+                <span class="block text-sm text-ink-muted">
+                    Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+                </span>
+            )
+        }
+    </Credit>
+    <Credit label="Reading time">{readingMinutes(post)} min</Credit>
+</dl>

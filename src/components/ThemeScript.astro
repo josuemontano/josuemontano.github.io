@@ -1,0 +1,8 @@
+---
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "../theme";
+---
+
+<!-- Inline so it runs before the first paint: a saved choice replaces the default theme. -->
+<script is:inline define:vars={{ storageKey: THEME_STORAGE_KEY, defaultTheme: DEFAULT_THEME }}>
+    document.documentElement.dataset.theme = localStorage.getItem(storageKey) ?? defaultTheme;
+</script>

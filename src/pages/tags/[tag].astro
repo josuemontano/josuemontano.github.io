@@ -2,11 +2,13 @@
 import PageHeader from "../../components/PageHeader.astro";
 import PostList from "../../components/PostList.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
-import { countTags, getPosts, type Post, postCount } from "../../utils/post";
+import { TAGS_PATH } from "../../routes";
+import { formatPostCount } from "../../utils/format";
+import { getPosts, type Post, rankTags } from "../../utils/post";
 
 export async function getStaticPaths() {
     const posts = await getPosts();
-    return countTags(posts).map(([tag]) => ({
+    return rankTags(posts).map(([tag]) => ({
         params: { tag },
         props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
     }));
@@ -21,9 +23,9 @@ const { tag, posts } = Astro.props;
 ---
 
 <PageLayout title={`Posts tagged ${tag}`} description={`Everything I've written about ${tag}.`}>
-    <PageHeader eyebrow="Tags" eyebrowHref="/tags/">
+    <PageHeader eyebrow="Tags" eyebrowHref={TAGS_PATH}>
         <span class="text-accent">#</span>{tag}
-        <p slot="after" class="eyebrow mt-8 text-sm text-ink-muted">{postCount(posts.length)}</p>
+        <p slot="after" class="eyebrow-lg mt-8 text-ink-muted">{formatPostCount(posts.length)}</p>
     </PageHeader>
     <div class="page-width pb-24 sm:pb-40">
         <PostList posts={posts} />

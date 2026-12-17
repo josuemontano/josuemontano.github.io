@@ -1,6 +1,7 @@
 ---
-import { ArrowUpRight } from "@lucide/astro";
-import { formatDate, getPosts, issueNumber, type Post, postPath, readingMinutes } from "../utils/post";
+import { formatIssueNumber } from "../utils/format";
+import { getPosts, issuePosition, type Post } from "../utils/post";
+import PostListItem from "./PostListItem.astro";
 
 interface Props {
     posts: readonly Post[];
@@ -8,40 +9,8 @@ interface Props {
 
 const { posts } = Astro.props;
 const allPosts = await getPosts();
-const LABEL = "eyebrow text-ui-label";
 ---
 
 <ol aria-label="Posts" class="border-t border-line-strong">
-    {
-        posts.map((post) => (
-            <li class="border-b border-line-strong">
-                <a
-                    href={postPath(post)}
-                    class="group grid gap-x-12 gap-y-5 py-10 sm:py-14 lg:grid-cols-[12rem_minmax(0,1fr)_auto]"
-                >
-                    <div class:list={[LABEL, "space-y-1 text-ink-muted"]}>
-                        <p class="text-accent">{issueNumber(post, allPosts)}</p>
-                        <p>
-                            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                        </p>
-                    </div>
-                    <div class="max-w-3xl space-y-4">
-                        {post.data.tags.length > 0 && (
-                            <p class:list={[LABEL, "text-accent"]}>{post.data.tags.join(" · ")}</p>
-                        )}
-                        <h2 class="font-display text-[clamp(2rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.03em] text-balance transition-colors group-hover:text-accent">
-                            {post.data.title}
-                        </h2>
-                        <p class="text-lg leading-relaxed text-ink-muted">{post.data.description}</p>
-                        <p class:list={[LABEL, "text-ink-muted"]}>{readingMinutes(post)} min read</p>
-                    </div>
-                    <ArrowUpRight
-                        size={28}
-                        aria-hidden="true"
-                        class="hidden text-ink-muted transition-[color,translate] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent lg:block"
-                    />
-                </a>
-            </li>
-        ))
-    }
+    {posts.map((post) => <PostListItem post={post} issue={formatIssueNumber(issuePosition(post, allPosts))} />)}
 </ol>

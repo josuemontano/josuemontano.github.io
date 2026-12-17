@@ -1,0 +1,23 @@
+---
+import { BLOG_PATH, tagPath } from "../routes";
+
+interface Props {
+    tags: readonly string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<p class="eyebrow-lg text-accent">
+    <a href={BLOG_PATH} class="hover:text-ink">Blog</a>
+    {
+        tags.map((tag) => (
+            <>
+                {" · "}
+                <a href={tagPath(tag)} class="whitespace-nowrap hover:text-ink">
+                    {tag}
+                </a>
+            </>
+        ))
+    }
+</p>

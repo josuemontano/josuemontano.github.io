@@ -1,11 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { isInSection } from "../routes";
 
-type Props = HTMLAttributes<"a">;
+type Props = HTMLAttributes<"a"> & { href: string };
 
 const { href, class: className, ...props } = Astro.props;
-const section = "/" + (Astro.url.pathname.split("/")[1] ?? "");
-const isActive = href === section;
+const isActive = isInSection(href, Astro.url.pathname);
 ---
 
 <a

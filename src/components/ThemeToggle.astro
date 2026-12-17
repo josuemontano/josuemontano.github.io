@@ -1,0 +1,30 @@
+---
+import { Moon, Sun } from "@lucide/astro";
+
+const ICON_PROPS = { size: 16, "stroke-width": 1.5, "aria-hidden": "true" } as const;
+---
+
+<button type="button" id="theme-toggle" aria-label="Toggle dark theme" class="icon-button cursor-pointer">
+    <Sun {...ICON_PROPS} class="hidden dark:block" />
+    <Moon {...ICON_PROPS} class="dark:hidden" />
+</button>
+
+<script>
+    import { currentTheme, THEME_STORAGE_KEY } from "../theme";
+
+    const toggle = document.getElementById("theme-toggle");
+
+    function showPressed() {
+        toggle?.setAttribute("aria-pressed", String(currentTheme() === "dark"));
+    }
+
+    function switchTheme() {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+        showPressed();
+    }
+
+    showPressed();
+    toggle?.addEventListener("click", switchTheme);
+</script>
