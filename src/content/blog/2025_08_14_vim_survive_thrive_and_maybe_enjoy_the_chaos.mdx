@@ -5,9 +5,12 @@ pubDate: "Aug 14, 2025"
 tags: ["vim", "tooling"]
 ---
 
-It's 2025, and I'm still using [Vim](https://www.vim.org)! How about you? If you haven't tried it yet, you're not living
-dangerously enough. Some workflows still call for editing files directly on a remote server or container, or you might
-find yourself managing code on a tiny Raspberry Pi tucked in your corner. And that's when Vim might come in handy.
+import Callout from '../../components/Callout.astro';
+
+After all these years, I'm still using [Vim](https://www.vim.org)! How about you? If you haven't tried it yet, you're
+not living dangerously enough. Some workflows still call for editing files directly on a remote server or container, or
+you might find yourself managing code on a tiny Raspberry Pi tucked in your corner. And that's when Vim might come in
+handy.
 
 I first tried it at 17. I know it can be intimidating and frustrating at first, watching true masters in action was
 mind-blowing. Today, I'm still no expert, but here are a few essential commands and a simple setup to keep you
@@ -24,24 +27,23 @@ it and get back to where you were. The only alternative was to close the entire 
 
 Well, here you have it. To exit Vim, type:
 
-import Callout from '../../components/Callout.astro';
-
 <Callout description="Exit Vim">
 `Esc` and then `:q`
 </Callout>
 
-After every command press `Enter`, of course. Remember, *Vim is keyboard-based*.
+Commands that start with `:` or `/` run when you press `Enter`; single keys like `i` or `n` act immediately. Remember,
+*Vim is keyboard-based*.
 
 ## Force exit Vim
 
-Very often, you'll get an annoying message saying you can't exit Vim. Maybe there are unsaved changes, or you don't have
-permissions to write in the current directory, who cares! You only opened a file to read!
+Very often, you'll get an annoying message saying you can't exit Vim. You probably typed something by accident, and Vim
+won't let you leave with unsaved changes. Who cares! You only opened a file to read!
 
-<Callout description="Force exit Vim">
+<Callout description="Quit without saving">
 `Esc` and then `:q!`
 </Callout>
 
-Once you know how to open a file in Vim and exit Vim, you might feel more comfortable to take the next step:
+Once you know how to open a file in Vim and exit Vim, you might feel more comfortable taking the next step:
 
 ## Insert content
 
@@ -59,6 +61,9 @@ Press `Esc` to leave insert mode.
 <Callout description="Save changes">
 `Esc` and then `:w`
 </Callout>
+
+If you don't have permission to write the file, `:w` fails. Quit without saving and reopen it with the right
+permissions, for example `sudo vim /etc/hosts`.
 
 Wanna save your changes and exit Vim as fast as possible?
 
@@ -78,13 +83,14 @@ For example, to search for the string "_cache", type `/_cache` and press `Enter`
 `n`
 </Callout>
 
-By default, _searches are case sensitive_.
+By default, _searches are case sensitive_. We'll change that in the setup below.
 
 I managed for years with just these commands. The truth is, after a while, Vim can get addictive. It's amazing how much
 you can do once you get the hang of it.
 
 There's so much more to learn, but plenty of excellent guides already exist—I have no intention of repeating what's been
-explained far better elsewhere. Instead, let's focus on my setup.
+explained far better elsewhere. Start with `vimtutor`: run it in your terminal for a hands-on lesson of about 30 minutes
+that ships with Vim. Instead, let's focus on my setup.
 
 ## A minimal setup
 
@@ -108,7 +114,7 @@ Then, add the following to your `~/.vimrc` file to update your Vim configuration
 call plug#begin()
 
 Plug 'kaicataldo/material.vim', { 'branch': 'main' } " Install the Material color scheme plugin
-Plug 'scrooloose/nerdtree'                           " Install the NERDTree plugin
+Plug 'preservim/nerdtree'                            " Install the NERDTree plugin
 
 " End the vim-plug plugin block
 call plug#end()
@@ -122,7 +128,8 @@ set nostartofline    " Keep the cursor in the same column, if possible, when mov
 set ruler            " Show cursor position (line and column) in the status line
 set expandtab        " Convert tabs into spaces
 set confirm          " Raise a dialog asking if you wish to save the current file(s), instead of failing when closing unsaved files
-set smartcase        " Makes searches case-insensitive
+set ignorecase       " Make searches case-insensitive...
+set smartcase        " ...unless the search term contains a capital letter
 set cmdheight=2      " Use 2 screen lines for the command-line, giving space for messages
 set termguicolors    " Enable 24-bit RGB color in the terminal for better color schemes support
 set fillchars+=eob:\ " Hide tildes beyond the end of the buffer
@@ -160,8 +167,12 @@ Now try splitting your screen:
 `Esc` and then `:sp`
 </Callout>
 
-You can switch between editors clicking on the desired pane. You can also try resizing the panes by dragging the
-separator with your mouse.
+<Callout description="Split your screen vertically">
+`Esc` and then `:vsp`
+</Callout>
+
+Move between panes with `Ctrl-w` followed by `w`. Since we turned on mouse support, you can also click a pane to focus
+it, or drag the separator to resize it.
 
 To close each pane, use our beloved `:q` command.
 
@@ -172,9 +183,10 @@ Congratulations! You survived Vim and lived a little dangerously.
 Although nearly as old as I am, Vim is still very much alive, and for good reasons. It's powerful, flexible and remains
 essential even to those who prefer modern IDEs, like me.
 
-There's a huge Vim community, explore the many plugins available, like the official [Github Copilot
-plugin](https://github.com/github/copilot.vim). Who knows, you might find yourself spending far more time in Vim than
-you planned...
+There's a huge Vim community, explore the many plugins available, like the official [GitHub Copilot
+plugin](https://github.com/github/copilot.vim). Also worth a look is [Neovim](https://neovim.io), a modern fork of Vim;
+every command in this post works there too. Who knows, you might find yourself spending far more time in Vim than you
+planned...
 
 ## Face your fears!
 
