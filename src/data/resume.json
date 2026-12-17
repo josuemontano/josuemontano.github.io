@@ -101,6 +101,6 @@
   ],
   "education": [
     { "dates": "2008 – 2011", "text": "Software Engineering, Universidad Católica Boliviana: top of the class, academic excellence scholarship." },
-    { "dates": "2014", "text": "Taught a 21-hour “Scientific Programming with Python” workshop at UMSA." }
+    { "dates": "2014", "text": "Taught a “Scientific Programming with Python” workshop for the Math department at UMSA." }
   ]
 }
