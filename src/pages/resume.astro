@@ -9,8 +9,8 @@ const SECTION_TITLE = "eyebrow text-ui-label text-accent";
 const LABEL = "eyebrow text-ui-label";
 const ROWS = "resume-rows grid gap-x-8 gap-y-3 sm:grid-cols-[9rem_minmax(0,1fr)]";
 
-const contact: { text: string; href?: string }[] = resume.contact.flat();
-const sections = ["Experience", "Earlier experience", "Skills", "Selected projects", "Education"];
+const contact: { text: string; href?: string }[][] = resume.contact;
+const sections = ["Experience", "Earlier work", "Skills", "Projects", "Education"];
 const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2, "0");
 ---
 
@@ -18,22 +18,31 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
     <PageHeader eyebrow="Résumé">
         {resume.name}
         <div slot="after" class="resume-intro mt-8 space-y-6">
-            <p class="font-display text-2xl font-medium tracking-tight text-accent sm:text-3xl">{resume.title}</p>
-            <ul class="resume-contact flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-muted">
+            <p class="resume-title font-display text-2xl font-medium tracking-tight text-accent sm:text-3xl">
+                {resume.title}
+            </p>
+            <div class="resume-contact space-y-1 text-sm text-ink-muted">
                 {
-                    contact.map(({ text, href }) => (
-                        <li>
-                            {href ? (
-                                <a href={href} class="underline decoration-accent underline-offset-4 hover:text-ink">
-                                    {text}
-                                </a>
-                            ) : (
-                                text
-                            )}
-                        </li>
+                    contact.map((line) => (
+                        <ul class="flex flex-wrap gap-x-6 gap-y-1">
+                            {line.map(({ text, href }) => (
+                                <li>
+                                    {href ? (
+                                        <a
+                                            href={href}
+                                            class="underline decoration-accent underline-offset-4 hover:text-ink"
+                                        >
+                                            {text}
+                                        </a>
+                                    ) : (
+                                        text
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
                     ))
                 }
-            </ul>
+            </div>
             <button
                 type="button"
                 id="print-resume"
@@ -54,7 +63,10 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
                 {
                     resume.experience.map((job) => (
                         <li class="resume-job relative pl-8">
-                            <span aria-hidden="true" class="absolute top-2 -left-[5.5px] size-2.5 bg-accent-fill" />
+                            <span
+                                aria-hidden="true"
+                                class="resume-mark absolute top-2 -left-[5.5px] size-2.5 bg-accent-fill"
+                            />
                             <p class:list={[LABEL, "text-ink-muted"]}>
                                 {job.start} – {job.end}
                             </p>
@@ -65,7 +77,10 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
                             <ul class="mt-4 max-w-3xl space-y-2 leading-relaxed">
                                 {job.bullets.map((bullet) => (
                                     <li class="relative pl-5">
-                                        <span aria-hidden="true" class="absolute top-[0.6em] left-0 size-1.5 bg-accent" />
+                                        <span
+                                            aria-hidden="true"
+                                            class="resume-bullet absolute top-[0.6em] left-0 size-1.5 bg-accent"
+                                        />
                                         {bullet}
                                     </li>
                                 ))}
@@ -77,7 +92,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         </section>
 
         <section class={SECTION} aria-labelledby="earlier">
-            <h2 id="earlier" class={SECTION_TITLE}>{number("Earlier experience")} · Earlier experience</h2>
+            <h2 id="earlier" class={SECTION_TITLE}>{number("Earlier work")} · Earlier work</h2>
             <dl class={ROWS}>
                 {
                     resume.earlier.map(({ dates, role, text }) => (
@@ -107,7 +122,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         </section>
 
         <section class={SECTION} aria-labelledby="projects">
-            <h2 id="projects" class={SECTION_TITLE}>{number("Selected projects")} · Selected projects</h2>
+            <h2 id="projects" class={SECTION_TITLE}>{number("Projects")} · Projects</h2>
             <dl class={ROWS}>
                 {
                     resume.projects.map(({ dates, text }) => (
@@ -121,7 +136,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         </section>
 
         <section class={SECTION} aria-labelledby="education">
-            <h2 id="education" class={SECTION_TITLE}>{number("Education")} · Education &amp; achievements</h2>
+            <h2 id="education" class={SECTION_TITLE}>{number("Education")} · Education</h2>
             <dl class={ROWS}>
                 {
                     resume.education.map(({ dates, text }) => (
@@ -141,7 +156,11 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
 </script>
 
 <style is:global>
-    /* Printing keeps the page's type and colours but drops the site chrome and fits two Letter pages. */
+    /*
+     * Print: the same fonts and point sizes as the Pages version of this résumé (keep them
+     * in sync). Sizes are in pt and the layout is capped at the printable width, so WebKit
+     * does not lay the page out wider and scale it down.
+     */
     @media print {
         @page {
             size: letter;
@@ -151,7 +170,6 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         html,
         html[data-theme] {
             color-scheme: light;
-            font-size: 9.5px;
         }
 
         body {
@@ -168,7 +186,15 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         }
 
         main {
+            width: 7.4in;
             padding-top: 0 !important;
+        }
+
+        .page-width {
+            max-width: 7.4in;
+            margin: 0;
+            padding-inline: 0 !important;
+            padding-bottom: 0 !important;
         }
 
         .squares-bg::before {
@@ -176,105 +202,145 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
         }
 
         .squares-bg > header {
-            padding: 0 0 1.25rem !important;
-        }
-
-        /* The eyebrow labels are sized in px on screen; scale them with the print type. */
-        .squares-bg .eyebrow,
-        .resume .eyebrow {
-            font-size: 0.72rem;
-            line-height: 1.6;
-        }
-
-        .squares-bg h1 {
-            font-size: 3.4rem;
+            padding: 0 !important;
         }
 
         .squares-bg .eyebrow {
-            margin-bottom: 0.75rem;
+            margin: 0 0 6pt;
+            font-size: 6.5pt;
+            line-height: 9pt;
+        }
+
+        .squares-bg h1 {
+            font-size: 26pt;
+            line-height: 26pt;
         }
 
         .resume-intro {
-            margin-top: 0.5rem;
+            margin-top: 5pt !important;
         }
 
-        .resume-intro > * + * {
-            margin-top: 0.75rem;
+        /* Tailwind's space-y-* utilities put margins on every child; print sets its own. */
+        .resume-intro > *,
+        .resume-contact > *,
+        .resume-timeline > *,
+        .resume-job ul > * {
+            margin-block: 0 !important;
         }
 
-        .resume-intro p {
-            font-size: 1.5rem;
+        .resume-title {
+            margin-bottom: 7pt;
+            font-size: 12pt;
+            line-height: 15pt;
         }
 
-        .resume-contact {
-            font-size: 1.05rem;
+        .resume-contact,
+        .resume-contact ul {
+            font-size: 7.5pt;
+            line-height: 11pt;
+            column-gap: 15pt;
+            row-gap: 0;
         }
 
         .resume-contact a {
+            color: inherit;
             text-decoration: none;
         }
 
-        .resume {
-            padding: 0;
-        }
-
         .resume-summary {
-            padding-bottom: 1.5rem;
-            font-size: 1.3rem;
-            line-height: 1.55;
+            max-width: 5.6in;
+            padding: 12pt 0;
+            font-size: 10pt;
+            line-height: 15pt;
+            text-wrap: wrap;
         }
 
-        /* WebKit ignores break-inside inside grid items, so print lays sections out with a
-           floated label instead, which it paginates properly. */
         .resume-section {
-            display: flow-root;
-            padding-block: 1.25rem;
-            font-size: 1.05rem;
+            display: flow-root; /* WebKit ignores break-inside inside grid items */
+            padding: 8pt 0 9pt;
+            font-size: 8.5pt;
+            line-height: 12.3pt;
         }
 
         .resume-section h2 {
             float: left;
-            width: 9rem;
+            width: 1.2in;
+            font-size: 6.5pt;
+            line-height: 9pt;
         }
 
         .resume-section > :not(h2) {
-            margin-left: 11rem;
+            margin-left: 1.2in;
+        }
+
+        /* The square sits between the label column and the line, as in Pages. */
+        .resume-section > .resume-timeline {
+            margin-left: calc(1.2in + 7.25pt);
         }
 
         .resume-timeline > * + * {
-            margin-top: 1.25rem;
+            margin-top: 10pt !important;
         }
 
         .resume-job {
+            padding-left: 14pt;
             break-inside: avoid;
         }
 
+        .resume-mark {
+            top: 0;
+            left: -8pt;
+            width: 7.25pt;
+            height: 7.25pt;
+        }
+
+        .resume-job .eyebrow {
+            font-size: 6pt;
+            line-height: 9pt;
+        }
+
         .resume-job h3 {
-            margin-top: 0.25rem;
-            font-size: 1.45rem;
+            margin-top: 2pt;
+            font-size: 11pt;
+            line-height: 13pt;
+        }
+
+        .resume-blurb {
+            margin-top: 1pt;
+            font-size: 8pt;
+            line-height: 11.6pt;
         }
 
         .resume-job ul {
-            margin-top: 0.5rem;
             max-width: none;
+            margin-top: 3pt;
+            line-height: 12.3pt;
         }
 
         .resume-job ul > * + * {
-            margin-top: 0.25rem;
+            margin-top: 2pt !important;
         }
 
-        .resume-job li {
-            line-height: 1.5;
+        .resume-job ul li {
+            padding-left: 9.5pt;
+        }
+
+        .resume-bullet {
+            top: 4.6pt;
+            width: 3pt;
+            height: 3pt;
         }
 
         .resume-rows {
-            grid-template-columns: 7.5rem minmax(0, 1fr);
-            row-gap: 0.35rem;
-            line-height: 1.5;
+            grid-template-columns: 0.95in minmax(0, 1fr);
+            align-items: baseline;
+            column-gap: 0;
+            row-gap: 2.5pt;
         }
 
         .resume-rows dt {
-            padding-top: 0.15rem;
+            padding-top: 0;
+            font-size: 6pt;
         }
 
         .resume-rows dd {
