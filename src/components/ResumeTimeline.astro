@@ -1,0 +1,14 @@
+---
+import type resume from "../data/resume.json";
+import ResumeJob from "./ResumeJob.astro";
+
+interface Props {
+    jobs: typeof resume.experience;
+}
+
+const { jobs } = Astro.props;
+---
+
+<ol class="resume-timeline space-y-10 border-l border-accent-fill">
+    {jobs.map((job) => <ResumeJob job={job} />)}
+</ol>

@@ -1,0 +1,27 @@
+---
+interface Row {
+    term: string;
+    /** A lead-in set in medium weight before the text, such as a role. */
+    lead?: string;
+    text: string;
+}
+
+interface Props {
+    rows: readonly Row[];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl class="resume-rows grid gap-x-8 gap-y-3 sm:grid-cols-[9rem_minmax(0,1fr)]">
+    {
+        rows.map(({ term, lead, text }) => (
+            <>
+                <dt class="eyebrow pt-1 text-ink-muted">{term}</dt>
+                <dd>
+                    {lead && <span class="font-medium">{lead}:</span>} {text}
+                </dd>
+            </>
+        ))
+    }
+</dl>

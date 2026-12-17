@@ -1,0 +1,30 @@
+---
+import type resume from "../data/resume.json";
+
+interface Props {
+    job: (typeof resume.experience)[number];
+}
+
+const { job } = Astro.props;
+---
+
+<li class="resume-job relative pl-8">
+    <span aria-hidden="true" class="resume-mark absolute top-2 -left-[2px] h-2.5 w-[3px] bg-accent-fill"></span>
+    <p class="eyebrow text-ink-muted">
+        {job.start} – {job.end}
+    </p>
+    <h3 class="mt-2 font-display text-2xl font-medium tracking-tight">
+        {job.role} <span class="text-accent">{job.company}</span>
+    </h3>
+    {job.blurb && <p class="resume-blurb mt-1 text-ink-muted">{job.blurb}</p>}
+    <ul class="mt-4 max-w-3xl space-y-2 leading-relaxed">
+        {
+            job.bullets.map((bullet) => (
+                <li class="relative pl-5">
+                    <span aria-hidden="true" class="resume-bullet absolute top-[0.6em] left-0 size-1.5 bg-accent" />
+                    {bullet}
+                </li>
+            ))
+        }
+    </ul>
+</li>

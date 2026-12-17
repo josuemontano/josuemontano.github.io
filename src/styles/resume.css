@@ -1,0 +1,204 @@
+/* Sections are numbered in reading order, so reordering them renumbers them. */
+.resume {
+    counter-reset: resume-section;
+}
+
+.resume-section > h2::before {
+    counter-increment: resume-section;
+    content: counter(resume-section, decimal-leading-zero) " · ";
+}
+
+/*
+ * Print: the same fonts and point sizes as the Pages version of this resume (keep them
+ * in sync). Sizes are in pt and the layout is capped at the printable width, so WebKit
+ * does not lay the page out wider and scale it down.
+ */
+@media print {
+    @page {
+        size: letter;
+        margin: 0.5in 0.55in;
+    }
+
+    html,
+    html[data-theme] {
+        color-scheme: light;
+    }
+
+    body {
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body > header,
+    body > footer,
+    body > a[href="#main"],
+    .film-grain {
+        display: none !important;
+    }
+
+    main {
+        width: 7.4in;
+        padding-top: 0 !important;
+    }
+
+    .page-width {
+        max-width: 7.4in;
+        margin: 0;
+        padding-inline: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .squares-bg::before {
+        display: none;
+    }
+
+    .squares-bg > header {
+        padding: 0 !important;
+    }
+
+    .squares-bg .eyebrow,
+    .squares-bg .eyebrow-lg {
+        margin: 0 0 6pt;
+        font-size: 6.5pt;
+        line-height: 9pt;
+    }
+
+    .squares-bg h1 {
+        font-size: 26pt;
+        line-height: 26pt;
+    }
+
+    .resume-intro {
+        margin-top: 5pt !important;
+    }
+
+    /* Tailwind's space-y-* utilities put margins on every child; print sets its own. */
+    .resume-intro > *,
+    .resume-contact > *,
+    .resume-timeline > *,
+    .resume-job ul > * {
+        margin-block: 0 !important;
+    }
+
+    .resume-intro > .resume-title {
+        margin-bottom: 7pt !important;
+        font-size: 12pt;
+        line-height: 15pt;
+    }
+
+    .resume-contact,
+    .resume-contact ul {
+        font-size: 7.5pt;
+        line-height: 11pt;
+        column-gap: 15pt;
+        row-gap: 0;
+    }
+
+    .resume-contact a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .resume-summary {
+        max-width: 5.6in;
+        padding: 12pt 0;
+        font-size: 10pt;
+        line-height: 15pt;
+        text-wrap: wrap;
+    }
+
+    .resume-section {
+        display: flow-root; /* WebKit ignores break-inside inside grid items */
+        padding: 8pt 0 9pt;
+        font-size: 8.5pt;
+        line-height: 12.3pt;
+    }
+
+    .resume-section h2 {
+        float: left;
+        width: 1.2in;
+        font-size: 6.5pt;
+        line-height: 9pt;
+    }
+
+    .resume-section > :not(h2) {
+        margin-left: 1.2in;
+    }
+
+    /* The line sits 7.25pt into the content column, where Pages draws it. */
+    .resume-section > .resume-timeline {
+        margin-left: calc(1.2in + 7.25pt);
+    }
+
+    .resume-timeline > * + * {
+        margin-top: 10pt !important;
+    }
+
+    .resume-job {
+        padding-left: 14pt;
+        break-inside: avoid;
+    }
+
+    /* A 2.5pt bar, centred on the 0.75pt line (which ends 0.375pt left of the job's
+       edge) and on the date line. */
+    .resume-mark {
+        top: 1pt;
+        left: calc(-0.375pt - 2.5pt / 2);
+        width: 2.5pt;
+        height: 7.25pt;
+    }
+
+    .resume-job .eyebrow {
+        font-size: 6pt;
+        line-height: 9pt;
+    }
+
+    .resume-job h3 {
+        margin-top: 2pt;
+        font-size: 11pt;
+        line-height: 13pt;
+    }
+
+    .resume-blurb {
+        margin-top: 1pt;
+        font-size: 8pt;
+        line-height: 11.6pt;
+    }
+
+    .resume-job ul {
+        max-width: none;
+        margin-top: 3pt;
+        line-height: 12.3pt;
+    }
+
+    .resume-job ul > * + * {
+        margin-top: 2pt !important;
+    }
+
+    .resume-job ul li {
+        padding-left: 9.5pt;
+    }
+
+    .resume-bullet {
+        top: 4.6pt;
+        width: 3pt;
+        height: 3pt;
+    }
+
+    .resume-rows {
+        grid-template-columns: 0.95in minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: 0;
+        row-gap: 2.5pt;
+    }
+
+    .resume-rows dt {
+        padding-top: 0;
+        font-size: 6pt;
+    }
+
+    .resume-rows dd {
+        break-inside: avoid;
+    }
+}
