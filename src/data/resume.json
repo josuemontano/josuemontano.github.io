@@ -24,7 +24,7 @@
       "blurb": "AI video studio making ads for businesses (timshelhq.com). Sole engineer; I talk to every customer.",
       "bullets": [
         "Built Petronima, the studio’s production engine: a durable, multi-tenant job system that runs generative pipelines, from script to finished video, across 40+ model configurations, open-weight (Qwen 4, FLUX 3 Image Klein, MiniMax H3, Mammoth-1, Clef, Inkling 2 Mini) and hosted (Gemini, MiniMax).",
-        "Immutable run snapshots, leased node execution with crash recovery, content-addressed caching in PostgreSQL and S3, and an isolated GPU process per job (FastAPI, Redis, Huey, React).",
+        "Implemented segmentation and Gaussian splatting stages, immutable run snapshots, leased node execution with crash recovery, content-addressed caching in PostgreSQL and S3, and an isolated GPU process per job (FastAPI, Redis, Huey, React).",
         "Built Timshel Refine, an AI-video finishing engine on Cloudflare Workers and RunPod Serverless GPUs, plus the site, client review room and billing (Hono, D1, R2). CI/CD with GitHub Actions."
       ]
     },
@@ -88,7 +88,7 @@
   ],
   "skills": [
     { "label": "AI & LLMs", "text": "LLM agents, tool calling, MCP, RAG, embeddings, semantic search, generative pipelines, model orchestration, AI gateways" },
-    { "label": "Models", "text": "Open-weight: Qwen, FLUX, LTX-Video, SAM 2 and 3, TRELLIS, run with PyTorch, diffusers, transformers and MLX · Hosted: OpenAI, Gemini, Veo, MiniMax, ElevenLabs" },
+    { "label": "Models", "text": "Open-weight: Qwen 4, FLUX 3 Image Klein, FLUX.2 [dev], MiniMax H3, Mammoth-1, Clef, Inkling 2 Mini, LTX 2.5, SAM 3, TRELLIS 2, run with PyTorch, diffusers, transformers and MLX · Hosted: OpenAI, Gemini, Veo, FLUX, MiniMax, ElevenLabs" },
     { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby, Java, C++, Swift, Objective-C, C#" },
     { "label": "Backend", "text": "FastAPI, Django, Flask, Ruby on Rails, Spring, SQLAlchemy, REST, GraphQL, Celery, Dramatiq" },
     { "label": "Frontend", "text": "React, Next.js, Vue, Nuxt, Tailwind CSS, Tiptap/ProseMirror, Vite, Storybook, Jest, Cypress, Playwright" },
@@ -98,7 +98,7 @@
     { "label": "Speaks", "text": "Spanish (native), English (fluent)" }
   ],
   "projects": [
-    { "dates": "2015 – 2025", "text": "Metropolitan: volunteer shift-scheduling platform I built and ran alone. 30,000+ monthly active users on one $24/month server (FastAPI, PostgreSQL, Redis)." }
+    { "dates": "2015 – 2025", "text": "Metropolitan: volunteer shift-scheduling platform I built and ran alone. 30,000+ monthly active users (FastAPI, PostgreSQL, Redis)." }
   ],
   "education": [
     { "dates": "2008 – 2011", "text": "Software Engineering, Universidad Católica Boliviana: top of the class, academic excellence scholarship." },
