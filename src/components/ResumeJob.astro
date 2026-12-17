@@ -14,7 +14,7 @@ const { job } = Astro.props;
         {job.start} – {job.end}
     </p>
     <h3 class="mt-2 font-display text-2xl font-medium tracking-tight">
-        {job.role} <span class="text-accent">{job.company}</span>
+        {job.role} <span class="ml-2 text-accent">{job.company}</span>
     </h3>
     {job.blurb && <p class="resume-blurb mt-1 text-ink-muted">{job.blurb}</p>}
     <ul class="mt-4 max-w-3xl space-y-2 leading-relaxed">
