@@ -1,6 +1,6 @@
 ---
 title: "Infrastructure on a budget"
-description: "Don't overengineer infrastructure. I run an app with over 30,000 MAU on a single shared vCPU server costing $24 a month. Simple, lean setups handle real traffic."
+description: "Don't overengineer infrastructure. I run an app with over 30,000 MAU on a single server with 2 shared vCPUs for $25 a month, everything included. Simple, lean setups handle real traffic."
 pubDate: "Aug 21, 2025"
 tags: ["infrastructure", "self-hosting", "dokku"]
 ---
@@ -10,9 +10,9 @@ how so much energy is often poured into infrastructure, yet code quality often g
 
 My take on infrastructure: start lean, measure usage, then upgrade only when data shows a bigger setup is required.
 
-For the past 8 years, I've been running a volunteer shifts app with over 30,000 MAU on a single shared vCPU instance
-costing just $24 a month. No AWS or k8s involved. It runs every service the app needs, except email, and requires very
-little maintenance. Despite its simplicity, it can handle around 50 requests _per second_.
+For the past 8 years, I've been running a volunteer shifts app with over 30,000 MAU on a single server with 2 shared
+vCPUs for $25 a month, everything included. No AWS or k8s involved. It runs every service the app needs, except email,
+and requires very little maintenance. Despite its simplicity, it can handle around 50 requests _per second_.
 
 ## The app
 
@@ -26,14 +26,17 @@ connects to a PostgreSQL database, caches data in Redis, and runs background job
 ## The virtual machine
 
 Over the years, I experimented with different providers and eventually settled on [Vultr](https://www.vultr.com). To my
-surprise, it proved far more reliable than [DigitalOcean](https://www.digitalocean.com), consistently keeping its 100% SLA.
+surprise, it proved far more reliable than [DigitalOcean](https://www.digitalocean.com): its uptime has consistently lived
+up to its 100% SLA.
 
 I deployed what Vultr calls a High Performance Cloud Compute instance: 2 shared AMD EPYC vCPUs, 4 GB of memory, and 100
 GB of storage. Here's an overview of the machine's usage:
 
 ![VPS Stats](../../assets/2025_08_21_infrastructure_on_a_budget_vps_stats.png)
 
-The usual load is 30 requests a minute. Python apps of this kind can be more memory-intensive than CPU-intensive.
+The usual load is 30 requests a minute, or about 0.5 requests per second. Since the server handles around 50 requests per
+second, that's roughly 100 times more capacity than the app needs day to day. Python apps of this kind can be more
+memory-intensive than CPU-intensive.
 
 ## The PaaS
 
@@ -54,7 +57,10 @@ The solution? [Dokku](https://dokku.com), an open-source alternative to Heroku. 
 for this server. Add a remote to your git repo and you are ready to deploy with just `git push`!
 
 Check the [Dokku ACL plugin](https://github.com/dokku-community/dokku-acl) if you need to manage users and their
-permissions. On the other hand, the postgres and redis plugins allow you to schedule encrypted backups to S3.
+permissions. On the other hand, the postgres and redis plugins allow you to schedule encrypted backups to S3. I send them
+to [MinIO](https://min.io), an S3-compatible object store, which keeps its data on a Vultr Block Storage volume. The
+volume is independent of the instance, so if a server dies you can detach it and attach it to a new one in the same
+region.
 
 Over the years, Dokku has introduced very few breaking changes, which makes maintaining it effortless.
 
@@ -62,7 +68,7 @@ Over the years, Dokku has introduced very few breaking changes, which makes main
 
 To evaluate the app's performance under load, I ran a stress test on one of its REST endpoints. Each request cycle
 involves authenticating the current user, executing multiple queries against the PostgreSQL database, and serializing
-roughly 20KB of data.
+roughly 20KB of data. The test ran for 2 hours.
 
 The following table shows the response times in milliseconds of a sample of ~8,000 requests:
 
@@ -79,28 +85,55 @@ import AsciinemaPlayer from '../../components/AsciinemaPlayer.astro';
 
 <AsciinemaPlayer src='/casts/2025_08_21_infrastructure_on_a_budget_vps_100.cast' cols={138} rows={26} speed={2} description="Load on the server at 100 requests/sec throughput"/>
 
+## The bill
+
+Everything the app needs runs on the instance, except email. Here's the whole monthly bill:
+
+| Item                                                     | Cost per month |
+| -------------------------------------------------------- | -------------- |
+| Vultr High Performance instance (2 vCPUs, 4 GB, 100 GB)  | $24            |
+| Vultr Block Storage for the MinIO backups                | $1             |
+| **Total**                                                | **$25**        |
 
 ## Next steps
 
-Yes, there's more work involved when configuring the server for the first time. You'll want to disable root password
-login, enforce SSH key access for all users, configure the firewall, and so on.
+A new server needs some care before it goes to production. On Ubuntu or Debian, this is my checklist:
 
-You may also want to:
-- Proxy the app behind [Cloudflare](https://cloudflare.com/)
-- Set up a CI/CD workflow to deploy on pull request merges
-- Add [OpenTelemetry](https://opentelemetry.io) for observability
+- **Lock down SSH:** disable root login and password authentication, and give every user an SSH key.
+- **Turn on a firewall:** with `ufw`, allow only SSH, HTTP, and HTTPS. Keep PostgreSQL and Redis on Dokku's internal
+  network and never expose their ports publicly.
+- **Block brute-force attempts** with [fail2ban](https://github.com/fail2ban/fail2ban).
+- **Install security updates automatically** with `unattended-upgrades`.
+- **Serve everything over HTTPS** with Dokku's [Let's Encrypt plugin](https://github.com/dokku/dokku-letsencrypt), which
+  also renews the certificates.
+- **Test your backups:** restore one to a fresh server every now and then. A backup you've never restored is only a hope.
+- **Watch the server:** set up uptime checks, plus alerts for disk space, memory, and failed backups.
+
+Once that's in place, consider:
+
+- Putting the app behind [Cloudflare](https://cloudflare.com/) for caching and DDoS protection
+- A CI/CD workflow that deploys when a pull request is merged
+- [OpenTelemetry](https://opentelemetry.io) for observability
 
 Still, you can have a solid environment up and running in half a day — it usually takes me less than 2 hours to set up a
 new server and deploy an app to production using this workflow.
 
 ## Final thoughts
 
-Can you really rely on a single server? I've done it for the past few years, and I think you might be able to get away
-with it for a while, too. More often than not, it's GDPR, not traffic, that forces to deploy a second server. Therefore,
-make sure your setup can be easily reproduced. A Docker-based workflow will give you the flexibility to migrate to k8s
-when —and if— needed.
+Can you really rely on a single server? I've done it for the past 8 years. In that time we had only two major incidents,
+plus a few short outages on Vultr's side, which is still very reliable. Both times, we redeployed to a fresh server in
+minutes: the setup is reproducible, and the backups live on a separate Block Storage volume that we attached to the new
+server.
 
-> Good architecture lets you defer decisions for as long as possible
+If you need real redundancy, deploy a second server in another region and put a load balancer in front of both. We never
+did, because a small project like this didn't need it, but adding it is quick with this setup.
 
-Should you deploy your app and all its services on a single shared vCPU machine? Probably not. Still, I hope this
+Traffic is usually not the reason you need a second server. Still, make sure your setup can be easily reproduced. A
+Docker-based workflow will give you the flexibility to migrate to k8s when —and if— needed.
+
+> A good architect maximizes the number of decisions not made.
+>
+> -- Robert C. Martin, _Clean Architecture_
+
+Should you deploy your app and all its services on a single server with 2 shared vCPUs? Probably not. Still, I hope this
 demonstrates just how much you can accomplish with minimal resources.
