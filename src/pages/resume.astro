@@ -1,5 +1,4 @@
 ---
-import { Printer } from "@lucide/astro";
 import PageHeader from "../components/PageHeader.astro";
 import resume from "../data/resume.json";
 import PageLayout from "../layouts/PageLayout.astro";
@@ -14,8 +13,8 @@ const sections = ["Experience", "Earlier work", "Skills", "Projects", "Education
 const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2, "0");
 ---
 
-<PageLayout title="Résumé" description={`${resume.name}, ${resume.title}. ${resume.summary}`}>
-    <PageHeader eyebrow="Résumé">
+<PageLayout title="Resume" description={`${resume.name}, ${resume.title}. ${resume.summary}`}>
+    <PageHeader eyebrow="Resume">
         {resume.name}
         <div slot="after" class="resume-intro mt-8 space-y-6">
             <p class="resume-title font-display text-2xl font-medium tracking-tight text-accent sm:text-3xl">
@@ -43,14 +42,6 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
                     ))
                 }
             </div>
-            <button
-                type="button"
-                id="print-resume"
-                class="eyebrow inline-flex cursor-pointer items-center gap-2 border border-line-strong px-4 py-2.5 text-ui-label text-ink transition-colors hover:border-accent hover:text-accent print:hidden"
-            >
-                <Printer size={14} stroke-width={1.5} aria-hidden="true" />
-                Print or save as PDF
-            </button>
         </div>
     </PageHeader>
 
@@ -65,7 +56,7 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
                         <li class="resume-job relative pl-8">
                             <span
                                 aria-hidden="true"
-                                class="resume-mark absolute top-2 -left-[5.5px] size-2.5 bg-accent-fill"
+                                class="resume-mark absolute top-2 -left-[2px] h-2.5 w-[3px] bg-accent-fill"
                             />
                             <p class:list={[LABEL, "text-ink-muted"]}>
                                 {job.start} – {job.end}
@@ -151,13 +142,9 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
     </div>
 </PageLayout>
 
-<script>
-    document.getElementById("print-resume")?.addEventListener("click", () => window.print());
-</script>
-
 <style is:global>
     /*
-     * Print: the same fonts and point sizes as the Pages version of this résumé (keep them
+     * Print: the same fonts and point sizes as the Pages version of this resume (keep them
      * in sync). Sizes are in pt and the layout is capped at the printable width, so WebKit
      * does not lay the page out wider and scale it down.
      */
@@ -205,7 +192,8 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
             padding: 0 !important;
         }
 
-        .squares-bg .eyebrow {
+        .squares-bg .eyebrow,
+        .squares-bg .eyebrow-lg {
             margin: 0 0 6pt;
             font-size: 6.5pt;
             line-height: 9pt;
@@ -228,8 +216,8 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
             margin-block: 0 !important;
         }
 
-        .resume-title {
-            margin-bottom: 7pt;
+        .resume-intro > .resume-title {
+            margin-bottom: 7pt !important;
             font-size: 12pt;
             line-height: 15pt;
         }
@@ -287,12 +275,12 @@ const number = (title: string) => String(sections.indexOf(title) + 1).padStart(2
             break-inside: avoid;
         }
 
-        /* Centred on the 0.75pt line (which ends 0.375pt left of the job's edge) and on
-           the date line. */
+        /* A 2.5pt bar, centred on the 0.75pt line (which ends 0.375pt left of the job's
+           edge) and on the date line. */
         .resume-mark {
             top: 1pt;
-            left: calc(-0.375pt - 7.25pt / 2);
-            width: 7.25pt;
+            left: calc(-0.375pt - 2.5pt / 2);
+            width: 2.5pt;
             height: 7.25pt;
         }
 
