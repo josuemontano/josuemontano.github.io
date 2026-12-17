@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import expressiveCode from "astro-expressive-code";
+import pagefind from "astro-pagefind";
 import { defineConfig, fontProviders } from "astro/config";
 
 // https://astro.build/config
@@ -34,6 +35,8 @@ export default defineConfig({
     }),
     mdx(),
     sitemap(),
+    // Code frame headers only hold labels such as "Terminal window", which would pollute the excerpts.
+    pagefind({ indexConfig: { excludeSelectors: [".expressive-code figcaption"] } }),
   ],
   fonts: [
     {

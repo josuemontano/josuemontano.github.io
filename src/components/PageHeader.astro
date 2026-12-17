@@ -1,0 +1,23 @@
+---
+interface Props {
+    eyebrow: string;
+    /** Makes the eyebrow a link, for pages that sit under another one. */
+    eyebrowHref?: string;
+}
+
+const { eyebrow, eyebrowHref } = Astro.props;
+---
+
+<div class="squares-bg">
+    <header class="page-width pt-14 pb-12 sm:pt-24 sm:pb-16">
+        <p class="eyebrow mb-5 text-sm text-accent">
+            {eyebrowHref ? <a href={eyebrowHref} class="hover:text-ink">{eyebrow}</a> : eyebrow}
+        </p>
+        <h1
+            class="font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.95] font-medium tracking-[-0.035em] text-balance"
+        >
+            <slot />
+        </h1>
+        <slot name="after" />
+    </header>
+</div>

@@ -1,0 +1,22 @@
+---
+import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
+---
+
+<!-- Opens with the button or ⌘K / Ctrl+K. The index is built from the post pages after `astro build`. -->
+<div class="site-search contents">
+    <PagefindConfig />
+    <pagefind-modal-trigger compact></pagefind-modal-trigger>
+    <pagefind-modal>
+        <pagefind-modal-header>
+            <pagefind-input></pagefind-input>
+            <pagefind-filter-dropdown filter="tag" label="Tags"></pagefind-filter-dropdown>
+        </pagefind-modal-header>
+        <pagefind-modal-body>
+            <pagefind-summary></pagefind-summary>
+            <pagefind-results></pagefind-results>
+        </pagefind-modal-body>
+        <pagefind-modal-footer>
+            <pagefind-keyboard-hints></pagefind-keyboard-hints>
+        </pagefind-modal-footer>
+    </pagefind-modal>
+</div>
