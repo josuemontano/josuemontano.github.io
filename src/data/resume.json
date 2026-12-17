@@ -8,7 +8,6 @@
       { "text": "Contractor (Deel or direct), no visa required" }
     ],
     [
-      { "text": "+591 7 877 1959", "href": "tel:+59178771959" },
       { "text": "josuemontanoa@gmail.com", "href": "mailto:josuemontanoa@gmail.com" },
       { "text": "linkedin.com/in/josuemontanoa", "href": "https://linkedin.com/in/josuemontanoa" },
       { "text": "github.com/josuemontano", "href": "https://github.com/josuemontano" }
@@ -21,9 +20,9 @@
       "end": "Present",
       "role": "Founder",
       "company": "Timshel Studio",
-      "blurb": "AI video studio making ads for businesses (timshelhq.com). Sole engineer; I talk to every customer.",
+      "blurb": "Side project I run alongside my role at JW Studios: an AI video studio making ads for businesses (timshelhq.com). Sole engineer; I talk to every customer.",
       "bullets": [
-        "Built Petronima, the studio’s production engine: a durable, multi-tenant job system that runs generative pipelines, from script to finished video, across 40+ model configurations, open-weight (Qwen 4, FLUX 3 Image Klein, MiniMax H3, Mammoth-1, Clef, Inkling 2 Mini) and hosted (Gemini, MiniMax).",
+        "Built Petronima, the studio’s production engine: a durable, multi-tenant job system that runs generative pipelines, from script to finished video, across 40+ open-weight and hosted model configurations.",
         "Implemented segmentation and Gaussian splatting stages, immutable run snapshots, leased node execution with crash recovery, content-addressed caching in PostgreSQL and S3, and an isolated GPU process per job (FastAPI, Redis, Huey, React).",
         "Built Timshel Refine, an AI-video finishing engine on Cloudflare Workers and RunPod Serverless GPUs, plus the site, client review room and billing (Hono, D1, R2). CI/CD with GitHub Actions."
       ]
@@ -49,10 +48,10 @@
       "company": "Narrator / Oplevel",
       "blurb": "Analytics platform over each customer’s own data warehouse. Narrator transferred it, with its customers, to Oplevel.",
       "bullets": [
-        "Worked on the entire React/Next.js (TypeScript) frontend and led a large refactor of it, including the Tiptap/ProseMirror report editor with live data blocks.",
-        "Helped develop parts of the backend and designed and implemented the full frontend of Mavis AI: an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots.",
+        "Owned the entire React/Next.js (TypeScript) frontend and led a large refactor of it, including the Tiptap/ProseMirror report editor with live data blocks.",
+        "Designed and built the full frontend of Mavis AI, an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots, and built parts of its backend.",
         "Built backend APIs and the data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
-        "Redeployed the entire stack on AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, and maintained its Grafana and Loki observability stack. The code is now open source at github.com/josuemontano/narratorai."
+        "Redeployed the entire stack on AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with accurate tracing of their progress and errors, and maintained its Grafana and Loki observability stack. The code is now open source at github.com/josuemontano/narratorai."
       ]
     },
     {
@@ -63,7 +62,7 @@
       "blurb": "Notification API (in-app inbox, email, push, Slack, SMS), backed by Y Combinator and Cherry Ventures; now used by 1,000+ companies.",
       "bullets": [
         "Led development of the entire backend and frontend over the first five months: public REST and GraphQL APIs, documentation and client packages.",
-        "Managed the three-person engineering team in a company of six. Met with prospective customers, YC partners and investors, and worked with the CEO and chief of staff on the product and roadmap.",
+        "For the remaining 13 months, managed the three-person engineering team in a company of six, met with customers, YC partners and investors, and worked with the CEO and chief of staff on the product and roadmap.",
         "By the time I left, MagicBell had over 70 paying customers, including Disney and Sifted."
       ]
     },
@@ -75,7 +74,7 @@
       "blurb": "Customer support ticketing system.",
       "bullets": [
         "Led all frontend development, including a year-long project to migrate the frontend from Backbone.js to React.",
-        "Developed backend REST API endpoints in Ruby on Rails and built search with Elasticsearch."
+        "Developed backend REST API endpoints in Ruby on Rails, billing and real-time updates across the app, and built search with Elasticsearch."
       ]
     }
   ],
@@ -89,7 +88,7 @@
   "skills": [
     { "label": "AI & LLMs", "text": "LLM agents, tool calling, MCP, RAG, embeddings, semantic search, generative pipelines, model orchestration, AI gateways" },
     { "label": "Models", "text": "Open-weight: Qwen 4, FLUX 3 Image Klein, FLUX.2 [dev], MiniMax H3, Mammoth-1, Clef, Inkling 2 Mini, LTX 2.5, SAM 3, TRELLIS 2, run with PyTorch, diffusers, transformers and MLX · Hosted: OpenAI, Gemini, Veo, FLUX, MiniMax, ElevenLabs" },
-    { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby, Java, C++, Swift, Objective-C, C#" },
+    { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby, Java, C++, Swift, Objective-C" },
     { "label": "Backend", "text": "FastAPI, Django, Flask, Ruby on Rails, Spring, SQLAlchemy, REST, GraphQL, Celery, Dramatiq" },
     { "label": "Frontend", "text": "React, Next.js, Vue, Nuxt, Tailwind CSS, Tiptap/ProseMirror, Vite, Storybook, Jest, Cypress, Playwright" },
     { "label": "Data", "text": "PostgreSQL, embeddings and vector search, Redis, Elasticsearch, Snowflake, BigQuery, Redshift" },
@@ -102,8 +101,6 @@
   ],
   "education": [
     { "dates": "2008 – 2011", "text": "Software Engineering, Universidad Católica Boliviana: top of the class, academic excellence scholarship." },
-    { "dates": "2014", "text": "Taught a 21-hour “Scientific Programming with Python” workshop at UMSA." },
-    { "dates": "2009", "text": "1st place, UCB Programming Contest; qualified for the ACM Latin American contest." },
-    { "dates": "2007", "text": "Mathematics olympiads: 2nd place (San Simón – CENDI), 9th place (XII Departamental)." }
+    { "dates": "2014", "text": "Taught a 21-hour “Scientific Programming with Python” workshop at UMSA." }
   ]
 }
