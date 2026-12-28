@@ -13,168 +13,190 @@ import KeyColourChoice from "../../components/outpainting/KeyColourChoice.astro"
 import OutpaintPipeline from "../../components/outpainting/OutpaintPipeline.astro";
 import StripPlan from "../../components/outpainting/StripPlan.astro";
 
-A 4000 × 3000 photo needs more room around its subject. In Photoshop, you ask for 500 extra pixels on every side and
-press Expand canvas. The street carries on past the old frame, but a thin white border marks where the photo used to end,
-and the new cobblestones look softer than the ones beside them.
+Remember the Parisian street from [Inpainting Without the Seam](/blog/2026_12_16_inpainting_without_the_seam/)?
+You've removed the sign. Now you'd like a little more sky above the rooftops and more of the street in the foreground.
 
-In [Inpainting Without the Seam](/blog/2026_12_16_inpainting_without_the_seam/), the model repainted a hole in the middle
-of a picture. Outpainting gives it less to go on: there's a photo on one side of the new area and nothing on the other.
+You open our Photoshop plugin, ask for 500 extra pixels on each side of the 4000 × 3000 photo and click Expand canvas.
+At first glance, the street looks right. Zoom in and you can see exactly where the photo used to end. There's a thin
+white line across the street, and the cobblestones on the other side look blurry.
 
-Let's review how the plugin extends a photo without showing where it used to end.
+Extending a picture beyond its edges is called outpainting. When we removed the sign, the model could see what surrounded
+it on all sides. To extend the street, it has to work out how the cobblestones continue from just one side.
 
 <Figure
-    caption="Both routes share the same preparation and end in a single masked layer."
-    description="Grow the canvas, then paint the new area in a key colour. If the model can take the canvas at half its resolution or more, it is outpainted whole in one request. Otherwise it is outpainted in strips, in up to 12 requests. Both routes end by placing one layer."
+    caption="The plugin can fill the border all at once or in strips. Either way, you get one new layer in Photoshop."
+    description="The plugin enlarges the canvas and marks the empty area with a solid colour. If the image fits at half its width and height or more, the model fills it in one request. Otherwise, the plugin sends up to 12 strips and combines them into one layer."
 >
     <OutpaintPipeline />
 </Figure>
 
-## Limit each pass
+## How much can you add at once?
 
-The further a model extends a picture, the more it has to invent. In [Boundless](https://arxiv.org/abs/1908.07007), a
-2019 paper on image extension, the error score (FID, where lower is better) went from 0.79 when a quarter of the image was
-new to 3.46 at half and 8.79 at three quarters. Today's models are much stronger than that one, so we don't read those
-numbers literally. We took the trend as a reason to stop at half.
+Adding 500 pixels to each side turns our 12-megapixel photo into a 20-megapixel image. The model has to invent the
+other 8 megapixels. Double the border to 1000 pixels and the model has to invent 18 megapixels, more than we started with.
 
-New canvas can therefore fill at most 50% of the expanded image. Ask for more and the plugin scales every side down by the
-same factor. A 4000 × 3000 photo with 1000 pixels requested per side grows by 712 instead, and the status line says so.
-To go further, expand again: the second pass has the first one to work from.
+The authors of [Boundless](https://arxiv.org/abs/1908.07007) tested what happens as you give a model more of the picture
+to fill in. They compared sets of generated images with real photos using a score called Fréchet Inception Distance
+(FID). A lower score means the two sets look more alike. Their model scored 0.79 when it filled a quarter of each image,
+3.46 when it filled half and 8.79 when it filled three quarters.
+
+Those scores describe the model they tested in 2019. We used the trend to set a rule of thumb for the plugin:
+keep at least half of the finished picture from the original photo.
 
 <Figure
-    caption="A request for 1000 pixels per side would make 60% of the image new. The plugin brings it back to half."
-    description="On the left, a photo inside two larger frames: a dashed one for the requested size, 60% new, and a solid one for the size filled, 50% new. On the right, three bars show FID rising from 0.79 at 25% new area to 3.46 at 50% and 8.79 at 75%."
+    caption="With a 1000-pixel border, 60% of the finished image would be new. A 712-pixel border keeps that share just under 50%."
+    description="A dashed outline shows the requested border and a solid outline shows how far the plugin expands the photo. Beside it, the Boundless scores rise most sharply between 50% and 75% new area."
 >
     <ExpansionCap />
 </Figure>
 
-## Mark the empty canvas
+If you ask for more, the plugin reduces the amount on each side by the same proportion and shows the new amount in the
+status line. You can always click Expand canvas again. This time the model can see the street it added on the first pass.
 
-Photoshop flattens empty canvas to white. Gemini has no mask field, so it can read that white as part of the photo and
-keep it as a border. The plugin paints the new area in a flat key colour and names it in the prompt:
+## Why the white line appears
+
+Before sending the photo to Gemini, the plugin flattens a copy of the Photoshop document. In that copy, the empty
+canvas turns white. To the model, it can look like a white border that belongs in the picture.
+
+Gemini doesn't have a separate input for a mask that tells it exactly which pixels to replace. So we paint the empty
+area a solid colour, called the key colour, and tell the model what it means:
 
 > The green areas are empty canvas. Fill them so the picture continues naturally into them, with the same content, style,
 > lighting, perspective, and grain, leaving no green, borders, or frames. Keep the rest of the image exactly the same.
 
-You can add your own prompt, but you don't have to. Those sentences are enough to continue the scene.
+The plugin sends those instructions even if you leave the prompt blank.
 
 Black Forest Labs [trained its outpainting model](https://docs.bfl.ai/flux_tools/flux_outpainting) on green, blue and
-magenta fills. We start with green, which is a poor choice for a photo of a forest. Before painting, the plugin counts the
-pixels whose hue falls within 45 degrees of green or magenta, skipping greys and shadows. Whichever
-colour the photo shows least becomes the key. A colour found in under 1% of the pixels counts as absent, and green wins a
-tie, so a single houseplant doesn't turn the canvas magenta.
+magenta fills. We use green by default. That works well for our street, but imagine telling the model to leave no green
+in a photo of a forest.
+
+So the plugin checks which colour appears less often in the photo, green or magenta. It counts shades within 45 degrees
+of each colour on the colour wheel, ignoring dark or grey pixels. If a colour covers less than 1% of the photo, we treat
+it as absent. Green wins a tie.
 
 <Figure
-    caption="The key colour is the one the photo shows least."
-    description="Two photos on expanded canvases. A street scene with little green in it is surrounded by green. A forest scene is surrounded by magenta."
+    caption="For the forest, the plugin switches to magenta in both the image and the prompt."
+    description="The plugin surrounds a street scene with green and a forest with magenta."
 >
     <KeyColourChoice />
 </Figure>
 
-## Fade inside the photo
+## Where should the two images blend?
 
-Our first version used one mask for two jobs. It told the model where to paint, and it set the opacity of the finished
-layer. Its soft edge straddled the old frame, half in the photo and half in the new canvas.
+Our first version used one mask for two jobs. It told the model where to paint. It also told Photoshop how much of
+the new layer to show. We softened the edge of the mask so the two images would blend gradually.
 
-That works for inpainting, where the original sits under the whole fade. Past the old frame there's nothing underneath. In
-one test, the two new pixels closest to the photo came out at 60% and 80% opacity, so the seam was see-through. The model
-was also being told to partly keep pixels that didn't exist.
+Half of that fade fell outside the original photo. In one test, the first two pixels beyond the edge were only 60% and
+80% opaque. In the middle of a photo, you'd see the original layer through them. Here, you could see straight through
+to the empty canvas.
 
-Now the layer is fully opaque over every new pixel, and the fade happens entirely inside the photo. It spans up to 48
-pixels, and less for small images or narrow expansions. The model gets a hard-edged mask that covers the new canvas and
-that whole band, so it repaints every pixel the layer can show.
+We moved the entire fade inside the photo and split the work between two masks.
+
+- Gemini gets a second image with a hard edge. White means repaint the entire border plus a narrow band inside the
+  photo. Black means leave the rest alone.
+- Photoshop gets a layer mask that shows the new border at full opacity. As you move into the photo, the new layer
+  fades out over as many as 48 pixels. Small photos and narrow borders get a shorter fade.
 
 <Figure
-    caption="The layer only fades where there's a photo underneath it."
-    description="Two opacity profiles across the old frame, with the photo on the left and new canvas on the right. In the first, one mask ramps up across the frame, leaving a see-through wedge on the new canvas. In the second, the layer reaches full opacity at the frame, and the model's mask is already full across the 48 pixels before it."
+    caption="At the edge of the original photo, the new layer is already fully opaque."
+    description="Two graphs show opacity from the photo on the left to the new canvas on the right. The first mask leaves part of the border translucent. With two masks, the model repaints the whole band where Photoshop blends the layers."
 >
     <InwardFade />
 </Figure>
 
-The colour correction from the inpainting post still applies. Its 24-pixel reference ring now sits just inside the
-band, on photo pixels the model was told to leave alone.
+Even a smooth blend can leave a seam if Gemini makes the whole street a little warmer. To measure that shift, we
+compare the same pixels before and after the edit. When we send the whole canvas, we sample a 24-pixel-wide ring
+just past the fade, further inside the photo. The model was supposed to leave those pixels alone, so we can use the
+difference to correct the colour of the new layer.
 
 ## Keep the canvas aligned
 
-Expand a 1920 × 1080 image by 128 pixels per side and you get 2176 × 1336, a ratio of about 1.63:1. Gemini doesn't offer
-that ratio. We used to send the raw canvas anyway, and the result came back at 3:2. Fitted into the document, it left
-about 170 pixels uncovered on the right, and the old and new pixels no longer lined up.
+In an early version of the plugin, we ended up with a blank strip about 170 pixels wide along the right edge of the
+canvas. Even where the new layer covered the photo, the two images didn't line up.
 
-Our tests missed it because the fake model we tested with always returned exactly the size we asked for. The fake now
-returns its own size, like the real ones do.
+We'd added 128 pixels on each side of a 1920 × 1080 image. That gave us a 2176 × 1336 canvas, about 1.63 times as wide
+as it was tall. Gemini didn't support that shape and returned a 3:2 image instead. Once we fitted it to the height of
+the document, it was too narrow.
 
-The plugin now adds the padding itself. That canvas goes to Nano Banana Pro as 2176 × 1460, a 3:2 image with 62 empty
-pixels above and below. When the result comes back, the plugin cuts the bars off and resamples it to 2176 × 1336.
+Our automated tests missed the problem because the stand-in for Gemini always returned the exact size we requested.
+We added a test where it returns a size of its own.
+
+For this canvas, the plugin now adds 62 empty rows above the image and 62 below. That gives Nano Banana Pro a 2176 × 1460 image,
+close to its 3:2 format. When the result comes back, the plugin removes those rows and resizes the picture to
+2176 × 1336.
 
 <Figure
-    caption="Padding to a ratio the model supports means the plugin knows which pixels to cut off afterwards."
-    description="On the left, a 3:2 result placed on a 1.63:1 canvas leaves an uncovered strip down the right side. On the right, the same canvas sits inside a 3:2 image with thin empty bars above and below, so it can be cut out exactly."
+    caption="The extra rows are temporary. They let us fit the whole street into the model's frame without stretching it."
+    description="On the left, a 3:2 result leaves a gap on the right of the wider canvas. On the right, thin bars above and below the canvas mark the rows the plugin will trim."
 >
     <CanvasAlignment />
 </Figure>
 
 ## Split large canvases into strips
 
-The soft cobblestones are a resolution problem. Adding 500 pixels per side to our 4000 × 3000 photo makes a 5000 × 4000
-canvas, or 20 megapixels. The closest size Nano Banana Pro offers is 2304 × 1856. Sent whole, the canvas shrinks to 46%.
-The new area is then enlarged to more than twice its size and placed beside pixels straight from the camera.
+Back to the blurry cobblestones. With a 500-pixel border, our street photo measures 5000 × 4000 pixels. The closest
+format we use for Nano Banana Pro is 2304 × 1856. To fit the whole picture, we'd have to shrink it to 46% of its width
+and height. Then we'd have to more than double the size of the new cobblestones to fit them back into the photo.
+That's where the difference in sharpness comes from.
 
-When a canvas would shrink below half its resolution, the plugin outpaints it in strips around the photo:
+So we check how much we'd have to shrink the picture. If it would end up less than half as wide or tall, we send
+the border in strips instead.
 
-- Each strip carries context as deep as the area it fills, and at least 256 pixels if the photo has them.
-- The top and bottom go first, corners included. The left and right follow, using the finished corners as context.
-- A side too long for the model's widest ratio is split into up to three strips. Each one overlaps the strip before it by
-  up to 256 pixels, so it can continue what's already there.
-- Opposite sides run at the same time. Strips along one side run in order.
+Take the top of the photo. To add 500 pixels of sky, we send the model 500 rows of empty canvas along with 500 rows
+from the top of the photo. That way it can see the rooftops and the sky it needs to continue. For a thinner border,
+we still include at least 256 rows of the photo if they're available.
+
+A strip that long won't fit the model's widest format, so we split it into three shorter pieces, the most we use per
+side. Each piece after the first includes up to 256 pixels of the previous one. That gives the model a chance to pick
+up a cloud where it left off.
+
+We fill the top and bottom at the same time, working from left to right. Once the corners are in place, we use them
+as guides for the left and right sides.
 
 <Figure
-    caption="The 5000 × 4000 canvas takes ten strips in five rounds. Strips with the same number run together."
-    description="On the left, a photo surrounded by numbered strips. The top and bottom are each split into three, numbered 1 to 3. The left and right are each split into two, numbered 4 and 5. A dashed outline marks everything sent with the second strip along the top. On the right, that strip enlarged: the new area to fill, the overlap with round 1 to its left, and the photo below."
+    caption="Ten strips take five rounds. The model works on the two strips with the same number at the same time."
+    description="Rounds 1 to 3 fill the top and bottom, including the corners. Rounds 4 and 5 fill the sides. A close-up of the second strip across the top shows the empty area, the overlap with the first strip to its left and the photo below."
 >
     <StripPlan />
 </Figure>
 
-For this photo, all ten strips reach the model at full resolution. Larger ones still get reduced, just by less. A 6000 ×
-4000 photo with 1000 pixels added per side would shrink to 30% if sent whole. Its strips go out at 67% to 84%.
+All ten strips in this example reach the model at full size. With a larger photo, we may still need to shrink them.
+A 6000 × 4000 photo with a 1000-pixel border would shrink to 30% of its width and height in one piece. In strips,
+we can keep between 67% and 84% of each strip's dimensions.
 
-The trade-off is cost and time. That's ten paid requests instead of one for every variation, in five rounds that have to
-wait for each other. No strip sees the whole scene either. When a canvas keeps at least half its resolution, one request is
-cheaper and the model sees everything, so the plugin sends it whole.
+The extra detail costs time and money. For the street photo, each variation takes ten paid requests instead of one,
+and each round has to finish before the next can start. That's why we send the whole picture whenever we can keep
+at least half its width and height. The model gets to see the whole scene, too.
 
-## Pick a model that extends
+## Why some models are greyed out
 
-FLUX.2 [pro] edits images well, but it treats the photo as a reference. Asked to extend one, it redrew the scene or put a
-frame around it, and the seams were hard. FLUX.1 Kontext [pro] takes one image and no target size, so it can't be asked
-for a larger canvas.
+When we asked FLUX.2 [pro] to extend a photo, it treated the picture as a reference. Sometimes it redrew the scene.
+Other times it put a frame around it. Either way, the new edges didn't line up with the original.
 
-We turned outpainting off for both. When the Expand panel is open, they're disabled in the model list, so you find out
-before the canvas is resized. This applies to the two models we offer. Black Forest Labs has a separate endpoint built for
-outpainting.
+With FLUX.1 Kontext [pro], we could send a photo but couldn't specify a larger canvas. So we disabled both models in
+the Expand panel. Black Forest Labs also offers a separate service specifically for outpainting.
 
-## Look at the old edge
+## Where to look when an edit goes wrong
 
-If an expansion looks wrong, zoom in on the line where the photo used to end.
+Zoom in on the edge of the original photo. What you see there can tell you which part of the process went wrong.
 
-| What you see                | Likely cause                                | Fix                                   |
-| --------------------------- | ------------------------------------------- | ------------------------------------- |
-| A white border              | The model kept the empty canvas as content  | A key colour, named in the prompt     |
-| A see-through line          | The layer fades over new canvas             | Fade only inside the photo            |
-| An uncovered strip          | The model returned a different aspect ratio | Pad to a supported ratio, then cut    |
-| A step in colour            | The model shifted the whole image           | Match colour on the ring              |
-| New pixels that look softer | The canvas was reduced too far              | Outpaint in strips                    |
+| What you see           | Likely cause                                 | What the plugin does                           |
+| ---------------------- | -------------------------------------------- | ---------------------------------------------- |
+| A white border         | The model kept the white margin              | Marks empty space with a colour the prompt names |
+| A see-through line     | The layer fades over empty canvas            | Blends the layers inside the photo              |
+| A gap along one side   | The model changed the shape of the image     | Adds temporary padding, then trims it           |
+| A sudden colour change | The model shifted the colour of the scene    | Compares colours just inside the seam           |
+| Blurry details         | The model saw a much smaller picture         | Fills the border in strips                      |
 
-## Conclusion
-
-The model decides what lies beyond the frame. The code around it decides how much there is to invent, which pixels are
-empty, and how sharp the new area will be next to the old one.
-
-Before you rewrite the prompt, check what the model was sent. Four of the five problems in that table start there or in how
-the result was placed.
+Before you rewrite the prompt, compare the image the model returned with the layer in Photoshop. If the cobblestones
+look sharp in the first image but blurry in the second, check how much the plugin had to enlarge them.
 
 ## References
 
 - [Boundless: Generative Adversarial Networks for Image Extension](https://arxiv.org/abs/1908.07007), Teterwak et al.,
-  2019. The source of the error scores behind the 50% limit.
-- [Color Transfer between Images](https://doi.org/10.1109/38.946629), Reinhard et al., 2001. Matches the mean and spread of
-  one image's colours to another's. The plugin does this per RGB channel, on the reference ring.
-- [Palette: Image-to-Image Diffusion Models](https://arxiv.org/abs/2111.05826), Saharia et al., 2021. Extends images with
-  half the area masked, then repeats the step to build panoramas, much like one strip continuing another.
+  2019. Table 1 shows how the scores changed when the model filled 25%, 50% and 75% of an image.
+- [Color Transfer between Images](https://doi.org/10.1109/38.946629), Reinhard et al., 2001. The authors match the
+  average and spread of colours in two images. We adapt their method to compare red, green and blue separately along
+  the seam.
+- [Palette: Image-to-Image Diffusion Models](https://arxiv.org/abs/2111.05826), Saharia et al., 2021. Figure 2 shows
+  how the authors built a panorama by filling half a frame at a time, adding 128 pixels at each step.
