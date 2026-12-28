@@ -1,11 +1,9 @@
 {
   "name": "Josue Montano",
-  "title": "Forward Deployed Engineer & Team Lead | Former CTO, MagicBell (YC W21)",
+  "title": "Forward Deployed Engineer · Former CTO & Co-founder at MagicBell (YC W21)",
   "contact": [
     [
-      { "text": "La Paz, Bolivia" },
-      { "text": "Remote, UTC−4 (overlaps US Eastern hours)" },
-      { "text": "Contractor (Deel or direct), no visa required" }
+      { "text": "Based in Bolivia · Remote · Available during US Eastern hours" }
     ],
     [
       { "text": "josuemontanoa@gmail.com", "href": "mailto:josuemontanoa@gmail.com" },
@@ -36,10 +34,11 @@
       "company": "Narrator / Oplevel",
       "blurb": "Analytics platform over each customer’s own data warehouse. Narrator transferred it, with its customers, to Oplevel.",
       "bullets": [
-        "Led the rebuild of the entire React/Next.js (TypeScript) frontend, including the Tiptap/ProseMirror report editor with live data blocks.",
+        "Large data imports kept hitting AWS Lambda’s time limit. I built a task queue so imports could run reliably in the background for hours. The simpler design needed less code and made it easier to add features.",
+        "Led a full rebuild of a frontend that had become hard to maintain. We used React, Next.js and TypeScript, with Tiptap and ProseMirror for the report editor’s live data blocks.",
         "Designed and built Mavis AI’s full frontend, API structure and response streaming. Mavis is an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots.",
         "Architected the backend APIs and data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
-        "Migrated the stack to AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with traceable progress and errors (Grafana, Loki)."
+        "Migrated the stack to Amazon EKS with Terraform, Terragrunt, Helm and Argo CD. Used Grafana and Loki to track job progress and diagnose failures."
       ]
     },
     {
@@ -84,7 +83,7 @@
     { "label": "Speaks", "text": "Spanish (native), English (fluent)" }
   ],
   "projects": [
-    { "dates": "Nov 2026 – Present", "name": "Timshel Studio (timshelhq.com)", "text": "I’m the sole engineer behind this side project, an AI video studio that makes ads for businesses. I built the system that runs video generation jobs across 40+ model configurations and a video finishing tool that runs on Cloudflare Workers and RunPod GPUs." },
+    { "dates": "Nov 2026 – Present", "name": "Timshel Studio (timshelhq.com)", "text": "I’m the sole engineer behind this side project, an AI video studio that makes ads for businesses. I built a multi-tenant system that runs video generation jobs across 40+ model configurations. It recovers from crashes, reuses previous results and isolates each GPU job in its own process. I also built a video finishing tool on Cloudflare Workers and RunPod GPUs." },
     { "dates": "2015 – 2025", "name": "Metropolitan", "text": "I built and ran a volunteer scheduling platform for 30,000+ monthly active users. As the sole engineer for ten years, I made product decisions, ran the infrastructure, handled production incidents and supported users. I worked with nine companies, each with its own team managing the platform." }
   ],
   "education": [
