@@ -42,8 +42,8 @@
       ]
     },
     {
-      "start": "Jan 2021",
-      "end": "Jul 2022",
+      "start": "Oct 2020",
+      "end": "Nov 2022",
       "role": "Co-founder & CTO",
       "company": "MagicBell (YC W21)",
       "blurb": "Notification API (in-app inbox, email, push, Slack, SMS), backed by Y Combinator and Cherry Ventures; now used by 1,000+ companies.",
@@ -57,7 +57,7 @@
     },
     {
       "start": "May 2015",
-      "end": "Dec 2020",
+      "end": "Oct 2020",
       "role": "Full-stack Developer",
       "company": "SupportBee · Remote",
       "blurb": "Customer support ticketing system.",
@@ -69,7 +69,7 @@
   ],
   "earlier": [
     { "dates": "2015", "role": "Full-stack Developer, PPE Software (remote)", "text": "asset management for fire departments (C#, .NET)." },
-    { "dates": "2014 – 2015", "role": "Full-stack Developer, Banco BISA S.A.", "text": "eBanking for about 10,000 users; credit workflow system (Java)." },
+    { "dates": "Mar 2013 – May 2014", "role": "Full-stack Developer, Banco BISA S.A.", "text": "eBanking for about 10,000 users; credit workflow system (Java)." },
     { "dates": "2012 – 2013", "role": "Freelance Consultant, Airline Pilot Academy", "text": "website (still maintained), student scheduling app, 3D TV spot." },
     { "dates": "2012 – 2013", "role": "Full-stack Developer, ATC Talentos Creativos", "text": "in-house CMS and client websites (PHP, then Python)." }
   ],
