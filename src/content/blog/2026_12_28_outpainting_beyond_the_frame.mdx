@@ -169,3 +169,21 @@ empty, and how sharp the new area will be next to the old one.
 
 Before you rewrite the prompt, check what the model was sent. Four of the five problems in that table start there or in how
 the result was placed.
+
+## References
+
+The plugin's code cites two papers:
+
+- [Boundless: Generative Adversarial Networks for Image Extension](https://arxiv.org/abs/1908.07007), Teterwak et al.,
+  2019. The source of the error scores behind the 50% limit.
+- [Color Transfer between Images](https://doi.org/10.1109/38.946629), Reinhard et al., 2001. Matches the mean and spread of
+  one image's colours to another's. The plugin does this per RGB channel, on the reference ring.
+
+These explain ideas close to the rest of the process:
+
+- [Palette: Image-to-Image Diffusion Models](https://arxiv.org/abs/2111.05826), Saharia et al., 2021. Extends images with
+  half the area masked, then repeats the step to build panoramas, much like one strip continuing another.
+- [SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis](https://arxiv.org/abs/2307.01952), Podell et
+  al., 2023. Section 2.3 covers training on a fixed set of aspect ratios with similar pixel counts.
+- [A Multiresolution Spline with Application to Image Mosaics](https://doi.org/10.1145/245.247), Burt and Adelson, 1983.
+  Starts from the weighted fade used here to hide a seam, then improves on it.
