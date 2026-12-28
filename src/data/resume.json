@@ -1,6 +1,6 @@
 {
   "name": "Josue Montano",
-  "title": "Founder and Technical Lead",
+  "title": "Forward Deployed Engineer & Team Lead | Former CTO, MagicBell (YC W21)",
   "contact": [
     [
       { "text": "La Paz, Bolivia" },
@@ -13,20 +13,20 @@
       { "text": "github.com/josuemontano", "href": "https://github.com/josuemontano" }
     ]
   ],
-  "summary": "I am a YC alumnus and technical lead with 14 years of experience architecting large, multi-tenant applications and running them in production. I co-founded MagicBell (YC W21), notification infrastructure now used by 1,000+ companies, and was its CTO until my exit in 2022. Since then I have rebuilt a multi-tenant analytics platform’s frontend, redeployed its stack on AWS and Kubernetes, and now lead the team building generative-AI tools for a large CGI studio.",
+  "summary": "At JW Studios, I lead five engineers and work directly with artists to build AI tools. Three studio teams use a tool I built to generate images, video, audio and textures in the software they already use. I previously co-founded MagicBell (YC W21) and led engineering as CTO. By the time I left, we had more than 70 paying customers, including Disney and Sifted.",
   "experience": [
     {
       "start": "Sep 2025",
       "end": "Present",
-      "role": "Team Lead",
+      "role": "Forward Deployed Engineer (FDE) & Team Lead",
       "company": "JW Studios",
       "blurb": "Video production studio with 250+ people. I lead a team of five engineers building AI tools for its VFX pipelines and mentor five more engineers outside my team.",
       "bullets": [
         "Own architecture decisions, code review and weekly standups. Meet with the studio teams who use our tools and lead my team in turning their feedback into features, shipped through GitLab CI/CD.",
-        "Built IdeaLab, a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt) for image, video, audio and texture generation through a centralized AI gateway and local models.",
+        "Built a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt) for image, video, audio and texture generation through a centralized AI gateway and local models.",
         "Built a RAG system over character and prop reference kits (OpenAI embeddings, FAISS) that keeps characters consistent across shots; worked extensively with PostgreSQL and embeddings.",
         "Created an MCP server so AI agents can build scenes in Blender: lighting, textures, geometry nodes, liquid and cloth simulation, camera animation and render checks, with TRELLIS 2 turning reference images into 3D models.",
-        "Built Transfigure, a Photoshop plugin (Vue 3, TypeScript) for AI generation, inpainting and outpainting."
+        "Built a Photoshop plugin (Vue 3, TypeScript) for AI generation, inpainting and outpainting."
       ]
     },
     {
