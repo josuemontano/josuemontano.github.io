@@ -16,18 +16,6 @@
   "summary": "I am a YC alumnus and technical lead with 14 years of experience architecting large, multi-tenant applications and running them in production. I co-founded MagicBell (YC W21), notification infrastructure now used by 1,000+ companies, and was its CTO until my exit in 2022. Since then I have rebuilt a multi-tenant analytics platform’s frontend, redeployed its stack on AWS and Kubernetes, and now lead the team building generative-AI tools for a large CGI studio.",
   "experience": [
     {
-      "start": "Nov 2026",
-      "end": "Present",
-      "role": "Founder",
-      "company": "Timshel Studio",
-      "blurb": "Side project I run alongside my role at JW Studios: an AI video studio making ads for businesses (timshelhq.com). Sole engineer; I talk to every customer.",
-      "bullets": [
-        "Built Petronima, the studio’s production engine: a durable, multi-tenant job system that runs generative pipelines, from script to finished video, across 40+ open-weight and hosted model configurations.",
-        "Implemented segmentation and Gaussian splatting stages, immutable run snapshots, leased node execution with crash recovery, content-addressed caching in PostgreSQL and S3, and an isolated GPU process per job (FastAPI, Redis, Huey, React).",
-        "Built Timshel Refine, an AI-video finishing engine on Cloudflare Workers and RunPod Serverless GPUs, plus the site, client review room and billing (Hono, D1, R2). CI/CD with GitHub Actions."
-      ]
-    },
-    {
       "start": "Sep 2025",
       "end": "Present",
       "role": "Team Lead",
@@ -35,7 +23,7 @@
       "blurb": "Video production studio with 250+ people. I lead a team of five engineers building AI tools for its VFX pipelines and mentor five more engineers outside my team.",
       "bullets": [
         "Own architecture decisions, code review and weekly standups. Meet with the studio teams who use our tools and lead my team in turning their feedback into features, shipped through GitLab CI/CD.",
-        "Built IdeaLab, a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt): image, video, audio and texture generation through a centralized AI Gateway (FLUX, Gemini, Veo, ElevenLabs) and local models (FLUX.2 [dev], SAM 3, LTX 2.5).",
+        "Built IdeaLab, a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt) for image, video, audio and texture generation through a centralized AI gateway and local models.",
         "Built a RAG system over character and prop reference kits (OpenAI embeddings, FAISS) that keeps characters consistent across shots; worked extensively with PostgreSQL and embeddings.",
         "Created an MCP server so AI agents can build scenes in Blender: lighting, textures, geometry nodes, liquid and cloth simulation, camera animation and render checks, with TRELLIS 2 turning reference images into 3D models.",
         "Built Transfigure, a Photoshop plugin (Vue 3, TypeScript) for AI generation, inpainting and outpainting."
@@ -48,10 +36,10 @@
       "company": "Narrator / Oplevel",
       "blurb": "Analytics platform over each customer’s own data warehouse. Narrator transferred it, with its customers, to Oplevel.",
       "bullets": [
-        "Owned the entire React/Next.js (TypeScript) frontend and led a large refactor of it, including the Tiptap/ProseMirror report editor with live data blocks.",
+        "Led the rebuild of the entire React/Next.js (TypeScript) frontend, including the Tiptap/ProseMirror report editor with live data blocks.",
         "Designed and built Mavis AI’s full frontend, API structure and response streaming. Mavis is an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots.",
-        "Built backend APIs and the data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
-        "Redeployed the stack on AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with traceable progress and errors (Grafana, Loki)."
+        "Architected the backend APIs and data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
+        "Migrated the stack to AWS (EKS) with Terraform, Terragrunt, Helm and ArgoCD, so long-running data tasks ran reliably with traceable progress and errors (Grafana, Loki)."
       ]
     },
     {
@@ -82,12 +70,11 @@
     { "dates": "2015", "role": "Full-stack Developer, PPE Software (remote)", "text": "asset management for fire departments (C#, .NET)." },
     { "dates": "2014 – 2015", "role": "Full-stack Developer, Banco BISA S.A.", "text": "eBanking for about 10,000 users; credit workflow system (Java)." },
     { "dates": "2012 – 2013", "role": "Freelance Consultant, Airline Pilot Academy", "text": "website (still maintained), student scheduling app, 3D TV spot." },
-    { "dates": "2012 – 2013", "role": "Full-stack Developer, ATC Talentos Creativos", "text": "in-house CMS and client websites (PHP, then Python)." },
-    { "dates": "2010 – 2011", "role": "Software Engineering Intern, Porcelana Jeis Iriarte", "text": "facial-recognition attendance and payroll (C++, OpenCV)." }
+    { "dates": "2012 – 2013", "role": "Full-stack Developer, ATC Talentos Creativos", "text": "in-house CMS and client websites (PHP, then Python)." }
   ],
   "skills": [
     { "label": "AI & LLMs", "text": "LLM agents, tool calling, MCP, RAG, embeddings, semantic search, generative pipelines, model orchestration, AI gateways" },
-    { "label": "Models", "text": "Open-weight: Qwen 4, FLUX 3 Image Klein, FLUX.2 [dev], MiniMax H3, Mammoth-1, Clef, Inkling 2 Mini, LTX 2.5, SAM 3, TRELLIS 2, run with PyTorch, diffusers, transformers and MLX · Hosted: OpenAI, Gemini, Veo, FLUX, MiniMax, ElevenLabs" },
+    { "label": "Models", "text": "Qwen, FLUX, LTX, SAM, TRELLIS (open-weight) · OpenAI, Gemini, Veo, ElevenLabs (hosted) · PyTorch, diffusers, transformers, MLX" },
     { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby, Java, C++, Swift, Objective-C" },
     { "label": "Backend", "text": "FastAPI, Django, Flask, Ruby on Rails, Spring, SQLAlchemy, REST, GraphQL, Celery, Dramatiq" },
     { "label": "Frontend", "text": "React, Next.js, Vue, Nuxt, Tailwind CSS, Tiptap/ProseMirror, Vite, Storybook, Jest, Cypress, Playwright" },
@@ -97,6 +84,7 @@
     { "label": "Speaks", "text": "Spanish (native), English (fluent)" }
   ],
   "projects": [
+    { "dates": "Nov 2026 – Present", "text": "Timshel Studio (timshelhq.com): side project alongside my role at JW Studios, an AI video studio making ads for businesses. Sole engineer. Built Petronima, a durable, multi-tenant job system running generative pipelines across 40+ open-weight and hosted model configurations, and Timshel Refine, an AI-video finishing engine on Cloudflare Workers and RunPod GPUs (FastAPI, Redis, Huey, React, Hono, D1, R2)." },
     { "dates": "2015 – 2025", "text": "Metropolitan: volunteer shift-scheduling platform I built and ran alone. 30,000+ monthly active users (FastAPI, PostgreSQL, Redis)." }
   ],
   "education": [
