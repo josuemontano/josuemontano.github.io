@@ -22,10 +22,14 @@ import PageLayout from "../layouts/PageLayout.astro";
     </PageHeader>
 
     <div class="resume page-width pb-24 sm:pb-40">
-        <p class="resume-summary max-w-4xl pb-12 text-xl leading-relaxed text-balance sm:text-2xl">{resume.summary}</p>
+        <p class="resume-summary max-w-4xl pb-12 text-xl leading-relaxed text-balance whitespace-pre-line sm:text-2xl">{resume.summary}</p>
 
         <ResumeSection id="experience" title="Experience">
             <ResumeTimeline jobs={resume.experience} />
+        </ResumeSection>
+
+        <ResumeSection id="projects" title="Projects">
+            <ResumeRows rows={resume.projects.map(({ dates, name, text }) => ({ term: dates, lead: name, text }))} />
         </ResumeSection>
 
         <ResumeSection id="earlier" title="Earlier work">
@@ -34,10 +38,6 @@ import PageLayout from "../layouts/PageLayout.astro";
 
         <ResumeSection id="skills" title="Skills">
             <ResumeRows rows={resume.skills.map(({ label, text }) => ({ term: label, text }))} />
-        </ResumeSection>
-
-        <ResumeSection id="projects" title="Projects">
-            <ResumeRows rows={resume.projects.map(({ dates, text }) => ({ term: dates, text }))} />
         </ResumeSection>
 
         <ResumeSection id="education" title="Education">

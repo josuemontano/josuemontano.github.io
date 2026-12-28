@@ -13,7 +13,7 @@
       { "text": "github.com/josuemontano", "href": "https://github.com/josuemontano" }
     ]
   ],
-  "summary": "At JW Studios, I lead five engineers and work directly with artists to build AI tools. Three studio teams use a tool I built to generate images, video, audio and textures in the software they already use. I previously co-founded MagicBell (YC W21) and led engineering as CTO. By the time I left, we had more than 70 paying customers, including Disney and Sifted.",
+  "summary": "I’m a software engineer and former YC founder with 14 years of experience building products. I co-founded MagicBell (YC W21), where I led engineering as CTO and helped grow the company to more than 70 paying customers, including Disney and Sifted.\n\nToday I lead five engineers at JW Studios. I work directly with artists to build AI tools that fit into the software they already use. Three production teams use tools I built.",
   "experience": [
     {
       "start": "Sep 2025",
@@ -22,11 +22,11 @@
       "company": "JW Studios",
       "blurb": "Video production studio with 250+ people. I lead a team of five engineers building AI tools for its VFX pipelines and mentor five more engineers outside my team.",
       "bullets": [
-        "Own architecture decisions, code review and weekly standups. Meet with the studio teams who use our tools and lead my team in turning their feedback into features, shipped through GitLab CI/CD.",
-        "Built a generative-AI tool used by three of the studio’s teams in Maya, Houdini, Nuke and DaVinci Resolve (Python, Qt) for image, video, audio and texture generation through a centralized AI gateway and local models.",
-        "Built a RAG system over character and prop reference kits (OpenAI embeddings, FAISS) that keeps characters consistent across shots; worked extensively with PostgreSQL and embeddings.",
-        "Created an MCP server so AI agents can build scenes in Blender: lighting, textures, geometry nodes, liquid and cloth simulation, camera animation and render checks, with TRELLIS 2 turning reference images into 3D models.",
-        "Built a Photoshop plugin (Vue 3, TypeScript) for AI generation, inpainting and outpainting."
+        "I sit with artists to see where they get stuck and review the requests they send us. My team and I decide which problems to tackle, and I lead the technical design.",
+        "Built a Photoshop plugin (Vue 3, TypeScript) that lets artists generate and edit images through the studio’s existing AI gateway. It replaced Adobe Firefly in their workflow.",
+        "Integrated the studio’s AI gateway and local models into Maya, Houdini, Nuke and DaVinci Resolve. Three teams use the Python and Qt tool I built to generate images, video, audio and textures.",
+        "Built a RAG system that retrieves character and prop references to keep characters consistent across shots (OpenAI embeddings, FAISS).",
+        "Created an MCP server that lets AI agents set up and check scenes in Blender, from lighting and camera animation to cloth and liquid simulations. Integrated TRELLIS 2 to turn reference images into 3D models."
       ]
     },
     {
@@ -49,9 +49,11 @@
       "company": "MagicBell (YC W21)",
       "blurb": "Notification API (in-app inbox, email, push, Slack, SMS), backed by Y Combinator and Cherry Ventures; now used by 1,000+ companies.",
       "bullets": [
-        "Led development of the entire backend and frontend over the first five months: public REST and GraphQL APIs, documentation and client packages.",
-        "For the remaining 13 months, managed the three-person engineering team in a company of six, met with customers, YC partners and investors, and worked with the CEO and chief of staff on the product and roadmap.",
-        "By the time I left, MagicBell had over 70 paying customers, including Disney and Sifted."
+        "Led engineering from the first version of MagicBell to more than 70 paying customers, including Disney and Sifted.",
+        "Directed development of the frontend, backend, public REST and GraphQL APIs, client libraries and developer documentation in our first five months.",
+        "Recruited, interviewed and hired all three engineers. Managed the team and coached each engineer on technical skills.",
+        "Onboarded customers and helped them troubleshoot their integrations. Worked with customers, the CEO and the chief of staff to decide what to build next.",
+        "Met with YC partners and investors to discuss the product and company direction."
       ]
     },
     {
@@ -73,19 +75,17 @@
     { "dates": "2012 – 2013", "role": "Full-stack Developer, ATC Talentos Creativos", "text": "in-house CMS and client websites (PHP, then Python)." }
   ],
   "skills": [
-    { "label": "AI & LLMs", "text": "LLM agents, tool calling, MCP, RAG, embeddings, semantic search, generative pipelines, model orchestration, AI gateways" },
-    { "label": "Models", "text": "Qwen, FLUX, LTX, SAM, TRELLIS (open-weight) · OpenAI, Gemini, Veo, ElevenLabs (hosted) · PyTorch, diffusers, transformers, MLX" },
-    { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby, Java, C++, Swift, Objective-C" },
-    { "label": "Backend", "text": "FastAPI, Django, Flask, Ruby on Rails, Spring, SQLAlchemy, REST, GraphQL, Celery, Dramatiq" },
-    { "label": "Frontend", "text": "React, Next.js, Vue, Nuxt, Tailwind CSS, Tiptap/ProseMirror, Vite, Storybook, Jest, Cypress, Playwright" },
-    { "label": "Data", "text": "PostgreSQL, embeddings and vector search, Redis, Elasticsearch, Snowflake, BigQuery, Redshift" },
-    { "label": "Cloud & DevOps", "text": "AWS (EKS, S3, SQS, Aurora, CDK), GCP, Cloudflare, Vercel, RunPod · Docker, Kubernetes, Helm, ArgoCD, Terraform · GitHub Actions, GitLab CI · Grafana, Loki, Prometheus, Sentry" },
-    { "label": "VFX & 3D", "text": "Maya, Houdini, Nuke, DaVinci Resolve, Blender, Photoshop (UXP), USD, PySide/Qt" },
+    { "label": "Languages", "text": "Python, TypeScript, JavaScript, SQL, Ruby" },
+    { "label": "AI", "text": "LLM agents, MCP, RAG, embeddings, model orchestration, PyTorch" },
+    { "label": "Backend", "text": "FastAPI, Django, Ruby on Rails, REST, GraphQL" },
+    { "label": "Frontend", "text": "React, Next.js, Vue, Tailwind CSS" },
+    { "label": "Data", "text": "PostgreSQL, Redis, Elasticsearch, Snowflake, BigQuery" },
+    { "label": "Infrastructure", "text": "AWS, Kubernetes, Docker, Terraform, Cloudflare, RunPod" },
     { "label": "Speaks", "text": "Spanish (native), English (fluent)" }
   ],
   "projects": [
-    { "dates": "Nov 2026 – Present", "text": "Timshel Studio (timshelhq.com): side project alongside my role at JW Studios, an AI video studio making ads for businesses. Sole engineer. Built Petronima, a durable, multi-tenant job system running generative pipelines across 40+ open-weight and hosted model configurations, and Timshel Refine, an AI-video finishing engine on Cloudflare Workers and RunPod GPUs (FastAPI, Redis, Huey, React, Hono, D1, R2)." },
-    { "dates": "2015 – 2025", "text": "Metropolitan: volunteer shift-scheduling platform I built and ran alone. 30,000+ monthly active users (FastAPI, PostgreSQL, Redis)." }
+    { "dates": "Nov 2026 – Present", "name": "Timshel Studio (timshelhq.com)", "text": "I’m the sole engineer behind this side project, an AI video studio that makes ads for businesses. I built the system that runs video generation jobs across 40+ model configurations and a video finishing tool that runs on Cloudflare Workers and RunPod GPUs." },
+    { "dates": "2015 – 2025", "name": "Metropolitan", "text": "I built and ran a volunteer scheduling platform for 30,000+ monthly active users. As the sole engineer for ten years, I made product decisions, ran the infrastructure, handled production incidents and supported users. I worked with nine companies, each with its own team managing the platform." }
   ],
   "education": [
     { "dates": "2008 – 2011", "text": "Software Engineering, Universidad Católica Boliviana: top of the class, academic excellence scholarship." },
