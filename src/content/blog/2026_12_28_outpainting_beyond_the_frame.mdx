@@ -201,3 +201,16 @@ look sharp in the first image but blurry in the second, check how much the plugi
   the seam.
 - [Palette: Image-to-Image Diffusion Models](https://arxiv.org/abs/2111.05826), Saharia et al., 2021. Figure 2 shows
   how the authors built a panorama by filling half a frame at a time, adding 128 pixels at each step.
+
+## Related work
+
+These newer papers tackle the same problems. The plugin isn't built on them.
+
+- [Progressive Artwork Outpainting via Latent Diffusion Models](https://openaccess.thecvf.com/content/ICCV2025/papers/Song_Progressive_Artwork_Outpainting_via_Latent_Diffusion_Models_ICCV_2025_paper.pdf),
+  Song et al., 2025. Like our strips, it extends a picture one window at a time to keep it sharp. It also gives the model
+  a view of the whole composition, and notes that a mistake in one window can carry into later ones.
+- [High-Resolution Artwork Outpainting with Global Blueprint Guidance and Layout Control](https://arxiv.org/abs/2607.06162),
+  Kim et al., 2026. The model first plans the whole scene at low resolution, then fills the detailed patches in parallel.
+- [Towards Seamless Borders: A Method for Mitigating Inconsistencies in Image Inpainting and Outpainting](https://arxiv.org/abs/2506.12530),
+  Hou et al., 2025. The authors reduce colour mismatches and visible joins by changing the model and how it's trained. We
+  correct the colour after the image comes back.
