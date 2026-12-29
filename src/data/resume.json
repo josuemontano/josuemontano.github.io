@@ -11,7 +11,7 @@
       { "text": "github.com/josuemontano", "href": "https://github.com/josuemontano" }
     ]
   ],
-  "summary": "I’m a software engineer and former YC founder with 14 years of experience building products. I co-founded MagicBell (YC W21), where I led engineering as CTO and helped grow the company to more than 70 paying customers, including Disney and Sifted.\n\nToday I lead five engineers at JW Studios. I work directly with artists to build AI tools that fit into the software they already use. Three production teams use tools I built.",
+  "summary": "I’m a software engineer and former YC founder with 14 years of experience building products. I co-founded MagicBell (YC W21), where I led engineering as CTO and helped grow the company to more than 70 paying customers, including Disney and Sifted.\n\nToday I lead five engineers at JW Studios. I work directly with artists to build AI tools that fit into the software they already use. Three of the studio’s teams use a tool I built.",
   "experience": [
     {
       "start": "Sep 2025",
@@ -20,7 +20,7 @@
       "company": "JW Studios",
       "blurb": "Video production studio with 250+ people. I lead a team of five engineers building AI tools for its VFX pipelines and mentor five more engineers outside my team.",
       "bullets": [
-        "I sit with artists to see where they get stuck and review the requests they send us. My team and I decide which problems to tackle, and I lead the technical design.",
+        "I sit with artists, observe their workflows, identify problems and review the requests they send us. I lead my team in turning these into features and own the architecture decisions.",
         "Built a Photoshop plugin (Vue 3, TypeScript) that lets artists generate and edit images through the studio’s existing AI gateway. It replaced Adobe Firefly in their workflow.",
         "Integrated the studio’s AI gateway and local models into Maya, Houdini, Nuke and DaVinci Resolve. Three teams use the Python and Qt tool I built to generate images, video, audio and textures.",
         "Built a RAG system that retrieves character and prop references to keep characters consistent across shots (OpenAI embeddings, FAISS).",
@@ -35,7 +35,7 @@
       "blurb": "Analytics platform over each customer’s own data warehouse. Narrator transferred it, with its customers, to Oplevel.",
       "bullets": [
         "Large data imports kept hitting AWS Lambda’s time limit. I built a task queue so imports could run reliably in the background for hours. The simpler design needed less code and made it easier to add features.",
-        "Led a full rebuild of a frontend that had become hard to maintain. We used React, Next.js and TypeScript, with Tiptap and ProseMirror for the report editor’s live data blocks.",
+        "Led the rebuild of the entire React/Next.js (TypeScript) frontend, including the Tiptap/ProseMirror report editor with live data blocks.",
         "Designed and built Mavis AI’s full frontend, API structure and response streaming. Mavis is an OpenAI tool-calling agent that turns plain-English questions into warehouse SQL, datasets and plots.",
         "Architected the backend APIs and data connectors for Snowflake, BigQuery and Redshift in Python (FastAPI, Dramatiq), over Hasura GraphQL and Auth0.",
         "Migrated the stack to Amazon EKS with Terraform, Terragrunt, Helm and Argo CD. Used Grafana and Loki to track job progress and diagnose failures."
